@@ -1,0 +1,8 @@
+{
+  "version": "RC15.10 Remove Internal Copy",
+  "changes": [
+    "Removed the visible internal Scene 04 / RC2 explanatory paragraph",
+    "Changed 'People Journey · RC2' to 'People Journey'",
+    "Kept the actual LEARN / BUILD / SHARE / MENTOR content unchanged"
+  ]
+}

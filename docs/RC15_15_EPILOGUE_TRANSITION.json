@@ -1,0 +1,11 @@
+{
+  "version": "RC15.15 Epilogue Transition",
+  "flow": "Global Journey → The Next Story → Looking Back → What Remains → WE TRY AGAIN → Replay",
+  "changes": [
+    "The Next Story changed from an ending screen to a transition scene.",
+    "Removed CONTINUE and the premature Replay button.",
+    "Added English/Korean bridge copy before Looking Back.",
+    "Added a restrained downward transition cue.",
+    "Moved Replay the journey to the final WE TRY AGAIN ending."
+  ]
+}

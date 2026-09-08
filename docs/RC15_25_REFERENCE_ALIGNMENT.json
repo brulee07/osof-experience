@@ -1,0 +1,17 @@
+{
+  "version": "RC15.25 Reference Alignment",
+  "goal": "Match the approved reference composition using the single real interactive epilogue.",
+  "changes": [
+    "Raised the actual Memory Orbit by 220px in the seam state.",
+    "Moved Ten years / Countless attempts to 23% of the epilogue viewport while the four teaser cards remain visible.",
+    "Kept the top orbit memories visually close to the teaser cards.",
+    "Restored the normal centered full-orbit layout only after the teaser cards fade.",
+    "No duplicate static epilogue was added."
+  ],
+  "validation": {
+    "single_ten_years": true,
+    "no_static_duplicate": true,
+    "four_teaser_cards": true,
+    "interactive_orbit": true
+  }
+}

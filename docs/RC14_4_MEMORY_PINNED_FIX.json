@@ -1,0 +1,14 @@
+{
+  "version": "RC14.4 Memory Pinned Fix",
+  "root_cause": "CSS sticky continued to be unreliable in the existing page cascade. Replaced it with explicit JS viewport pinning.",
+  "fixes": [
+    "Removed dependence on position:sticky",
+    "Pins memory stage with position:fixed while the section is active",
+    "Locks the stage to the bottom at section end",
+    "Cross-fades image sources only after they load",
+    "Year and progress use the same scroll progress value",
+    "Images remain visible until final 6% of sequence"
+  ],
+  "js_syntax_ok": true,
+  "missing_assets": []
+}

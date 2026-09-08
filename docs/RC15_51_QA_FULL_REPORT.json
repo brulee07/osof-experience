@@ -1,0 +1,30 @@
+{
+  "version": "RC15.51 QA FULL",
+  "baseline": "RC15.50 FINAL full ZIP",
+  "safe_cleanup": [
+    "Removed obsolete old teaser click script."
+  ],
+  "validation": {
+    "all_local_references_resolve": true,
+    "no_duplicate_ids": true,
+    "no_visible_scene_labels": true,
+    "dead_legacy_script_removed": true,
+    "all_18_memory_labels_present": true,
+    "memory_years_match_current_mapping": true,
+    "The_Next_Story_preserved": true,
+    "Ten_years_preserved": true,
+    "WHAT_REMAINS_preserved": true,
+    "WE_TRY_AGAIN_preserved": true,
+    "SINCE_2015_preserved": true
+  },
+  "missing_references": [],
+  "duplicate_ids": [],
+  "visible_scene_labels": [],
+  "year_mismatch": {},
+  "counts": {
+    "files": 148,
+    "css": 13,
+    "js": 12,
+    "assets": 51
+  }
+}

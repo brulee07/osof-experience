@@ -1,0 +1,19 @@
+{
+  "version": "RC15.46 What Remains",
+  "scope": "Only the WHAT REMAINS chapter",
+  "changes": [
+    "Added a subtle cyan vertical handoff from the memory orbit.",
+    "Refined text hierarchy and spacing.",
+    "Kept the original English and Korean message intact.",
+    "Added a thin reveal rule and subdued continuity caption.",
+    "Kept the final WE TRY AGAIN chapter unchanged."
+  ],
+  "validation": {
+    "what_remains_present": true,
+    "copy_preserved": true,
+    "answer_preserved": true,
+    "korean_preserved": true,
+    "transition_added": true,
+    "next_final_preserved": true
+  }
+}

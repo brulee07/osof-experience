@@ -1,0 +1,22 @@
+{
+  "version": "RC15.54 Journey Auto + Orbit Polish",
+  "baseline": "RC15.53 Complete Tall Orbit",
+  "changes": [
+    "Restored reliable automatic Houston → Japan → Slovenia → Canada → Sydney progression.",
+    "Changed auto-start trigger from 32% of the entire long section to 10% of the visible Journey experience panel.",
+    "Kept the existing 3.3-second per-stage sequence.",
+    "Raised memory 18 / 2026 to the same top level as memory 05 / 2018.",
+    "Shifted m06–m17 progressively clockwise and widened lower-arc spacing.",
+    "Kept photo sizes, top four cards, and central Ten years typography unchanged."
+  ],
+  "validation": {
+    "journey_all_5_stages": true,
+    "journey_auto_sequence_kept": true,
+    "journey_observes_experience": true,
+    "old_32_percent_gate_removed": true,
+    "all_14_orbit_cards_present": true,
+    "m18_aligned_to_m05": true,
+    "central_copy_preserved": true,
+    "top_four_preserved": true
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": "RC15.40 Exact Fixed",
+  "fix": "Rebuilt from the complete RC15.39_BLUEPRINT source containing all CSS, JS and assets.",
+  "validation": {
+    "full_site_files": true,
+    "no_missing_references": true,
+    "exact_scene_present": true,
+    "four_featured": true,
+    "fourteen_lower": true,
+    "click_effect": true
+  },
+  "file_count": 140
+}

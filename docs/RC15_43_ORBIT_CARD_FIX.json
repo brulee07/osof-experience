@@ -1,0 +1,16 @@
+{
+  "version": "RC15.43 Orbit Card Fix",
+  "changes": [
+    "Moved the topmost lower-orbit memories downward to prevent overlap with the four featured memories.",
+    "Forced every lower memory number/year caption to remain visible.",
+    "Rebuilt the lower orbit positions for a taller, cleaner ellipse.",
+    "Enlarged memories 10–15 along the lower-center arc.",
+    "Preserved The Next Story and Ten years typography and featured-card layout."
+  ],
+  "validation": {
+    "all_18_labels_present": true,
+    "top_4_present": true,
+    "lower_14_numbered": true,
+    "exact_epilogue_css_exists": true
+  }
+}

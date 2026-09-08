@@ -1,0 +1,13 @@
+{
+  "version": "RC15.4 Safe Zone Orbit",
+  "changes": [
+    "Reserved a dedicated left safe zone for the Epilogue information panel",
+    "Shifted the 18-photo orbit into the right-hand stage",
+    "Rebalanced clockwise orbit coordinates",
+    "Moved central Ten years / Countless attempts composition slightly right",
+    "Added a subtle dark left-to-transparent gradient behind the information rail",
+    "Kept the bottom 01–18 navigation across the full composition",
+    "Added extra clearance to memories nearest the left edge"
+  ],
+  "js_syntax_ok": true
+}

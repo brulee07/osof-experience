@@ -1,0 +1,19 @@
+{
+  "version": "RC15.36 Reference Match",
+  "reference": "/mnt/data/스크린샷 2026-08-10 162139.png",
+  "changes": [
+    "Moved top four images fully below The Next Story copy so text is never covered.",
+    "Forced visible 01–04 index/year labels with dark gradient backing.",
+    "Added click/keyboard pulse: selected top image enlarges to 113% then returns after 620ms.",
+    "Enlarged lower orbit cards from the previous small treatment to 13.2vw (122–168px).",
+    "Tightened lower orbit positions and retained the cyan ellipse to match the reference composition.",
+    "No left description panel."
+  ],
+  "validation": {
+    "four_top_labels": true,
+    "top_cards_clickable": true,
+    "pulse_interaction": true,
+    "single_epilogue": true,
+    "no_left_description_panel": true
+  }
+}

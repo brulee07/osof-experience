@@ -1,0 +1,10 @@
+{
+  "version": "RC15.21 No Duplicate Orbit",
+  "fix": "Removed the duplicated 01–04 memories from the lower orbit while the four large teaser cards are still visible.",
+  "behavior": [
+    "The Next Story shows four large teaser cards 01–04.",
+    "At the same seam, Looking Back shows only memories 05–18 around the orbit.",
+    "When the teaser row fades during downward scroll, memories 01–04 are allowed to join the full 18-memory orbit.",
+    "This matches the approved second reference image instead of showing two copies of the same four images."
+  ]
+}

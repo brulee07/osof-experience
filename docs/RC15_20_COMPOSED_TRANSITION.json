@@ -1,0 +1,11 @@
+{
+  "version": "RC15.20 Composed Transition",
+  "goal": "Match the approved second-image composition in the actual homepage.",
+  "changes": [
+    "Removed legacy climax spacing that separated the two scenes.",
+    "Placed The Next Story and the four preview memories in one compact normal-flow composition.",
+    "Made the center two preview cards larger/higher and the outside two smaller/lower.",
+    "Placed the epilogue boundary directly below the four preview cards.",
+    "Kept the four-card fade-out only after the real Looking Back orbit has begun."
+  ]
+}

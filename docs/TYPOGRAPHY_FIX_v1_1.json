@@ -1,0 +1,11 @@
+{
+  "version": "Scene05 RC1 Typography Fix v1.1",
+  "changed_files": [
+    "css/scene03.css",
+    "README.md",
+    "docs/TYPOGRAPHY_FIX_v1_1.json"
+  ],
+  "image_assets_preserved": true,
+  "image_count": 31,
+  "scope": "Scene 03 hero typography only"
+}

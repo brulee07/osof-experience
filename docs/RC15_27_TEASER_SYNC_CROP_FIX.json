@@ -1,0 +1,15 @@
+{
+  "version": "RC15.27 Teaser Sync + Crop Fix",
+  "changes": [
+    "Removed the legacy 4.45-second delayed reveal from the four teaser cards.",
+    "01–04 now appear immediately with The Next Story, before/with the lower orbit rather than after it.",
+    "Changed the 2018 teaser image to object-fit: contain so its archival frame is not cropped.",
+    "Raised the teaser row above the following epilogue layer so the taller 2018 card cannot be clipped at the section boundary."
+  ],
+  "validation": {
+    "single_teaser": true,
+    "single_ten_years": true,
+    "2018_card_present": true,
+    "no_static_epilogue": true
+  }
+}

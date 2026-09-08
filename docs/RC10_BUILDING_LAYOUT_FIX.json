@@ -1,0 +1,10 @@
+{
+  "version": "RC10 Building Layout Fix",
+  "issue": "Ask / Build / Test section was inserted inside the Building Together hero grid.",
+  "fixes": [
+    "Moved How We Build Together section below the complete Building Together hero",
+    "Restored hero to two children: copy and visual",
+    "Added defensive grid-column rules",
+    "Kept the new Learning → Building narrative flow"
+  ]
+}

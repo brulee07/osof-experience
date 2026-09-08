@@ -1,0 +1,10 @@
+{
+  "version": "RC15.8 Jeonnam Gwangju",
+  "changes": [
+    "Visible Korean 광주 references changed to 전남광주",
+    "Visible GWANGJU labels changed to JEONNAM GWANGJU",
+    "Jeonnam Gwangju map label moved left of its node",
+    "Chiba map label moved right and slightly downward",
+    "Internal data-global-place='gwangju' kept unchanged for JavaScript compatibility"
+  ]
+}

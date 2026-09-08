@@ -1,0 +1,10 @@
+{
+  "version": "RC15.22 Tighter Handoff",
+  "changes": [
+    "Pulled the visible 05–18 orbit upward while the four teaser cards are still present.",
+    "Reduced the empty visual gap between the four teaser cards and the epilogue orbit.",
+    "Lifted the Ten years / Countless attempts center slightly during the seam state.",
+    "Returned the orbit to its normal geometry after the four teaser cards fade out.",
+    "Kept the duplicate 01–04 suppression from RC15.21."
+  ]
+}

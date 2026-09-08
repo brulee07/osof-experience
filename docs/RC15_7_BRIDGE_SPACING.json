@@ -1,0 +1,15 @@
+{
+  "version": "RC15.7 Bridge Spacing",
+  "decisions": [
+    "Closing dividers are full viewport width",
+    "Every project ends / But people don't is treated as a bridge into the following Learning Cycle",
+    "No divider is added around the Scene 05 bridge",
+    "Scene 05 bridge keeps more space above than below",
+    "Bridge-to-Learning-Cycle gap reduced substantially"
+  ],
+  "spacing": {
+    "scene05_bridge_top": "112–156px responsive",
+    "scene05_bridge_bottom": "42–64px responsive",
+    "scene05_people_top": "46–72px responsive"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": "Scene03 Viewer Tabs v1.2",
+  "lower_tabs_clickable": true,
+  "project_context_preserved": true,
+  "updates": [
+    "image",
+    "badge",
+    "project-stage label",
+    "title",
+    "description",
+    "active state"
+  ]
+}

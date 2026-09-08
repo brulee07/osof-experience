@@ -1,0 +1,17 @@
+{
+  "version": "RC15.13 Typography Unified",
+  "changes": [
+    "Building Together: English lead unified to cyan and Korean supporting copy to bright white",
+    "Growing Together: English lead unified to cyan and Korean supporting copy to bright white",
+    "People Journey: added missing English lead 'Growth continues when experience moves to the next person.'",
+    "People Journey Korean supporting copy unified to bright white",
+    "Learning Together Korean supporting copy aligned to the same bright white",
+    "Global Journey kept aligned to the same title/lead/supporting hierarchy"
+  ],
+  "color_system": {
+    "main_title": "#f5f7fb",
+    "english_lead": "#67e8f9",
+    "korean_support": "#e4edf6",
+    "kicker_progress": "existing cyan system"
+  }
+}

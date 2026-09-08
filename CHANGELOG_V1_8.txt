@@ -1,0 +1,17 @@
+OSOF WEBSITE V1.8 — SEAMLESS GENERATIONS TRANSITION
+
+수정:
+- Every project ends. / But people don't. 화면과 Generations. 화면의 배경 계열을 통일.
+- Generations 상단을 #06111f에서 시작하도록 조정하여 경계선처럼 보이던 색상 단절 제거.
+- 아래로 내려갈수록 기존의 아주 미세한 청남색 깊이감만 남도록 그라데이션 조정.
+- 기존 문구, 레이아웃, 오프닝 및 인터랙션 스크립트는 유지.
+
+{
+  "people_ending_present": true,
+  "generations_present": true,
+  "opening_script_present": true,
+  "global_journey_present": true,
+  "generations_script_present": true,
+  "redundant_statement_absent": true,
+  "seamless_override_added": true
+}

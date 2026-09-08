@@ -1,0 +1,10 @@
+{
+  "version": "RC15.16 Epilogue Peek",
+  "changes": [
+    "Reduced The Next Story transition height by roughly one third.",
+    "Shortened the vertical transition cue.",
+    "Added four dim memory-image previews at the bottom edge of the transition.",
+    "Preview images fade in only after the transition copy appears.",
+    "The Looking Back chapter now visually continues from the preview instead of feeling detached."
+  ]
+}

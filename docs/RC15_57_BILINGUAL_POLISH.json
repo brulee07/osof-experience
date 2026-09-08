@@ -1,0 +1,21 @@
+{
+  "version": "RC15.57 BILINGUAL POLISH",
+  "baseline": "RC15.56 PROLOGUE CLARITY",
+  "changes": [
+    "Removed 'Next Scene' label from Learning Together transition.",
+    "Added Korean meaning below 'Every generation leaves something behind.'",
+    "Added Korean supporting line below SINCE 2015.",
+    "Added Korean translation below final supporting sentence.",
+    "Changed Japan–Korea STEM Exchange to Korea–Japan STEM Exchange."
+  ],
+  "validation": {
+    "learning_next_scene_removed": true,
+    "spark_korean_added": true,
+    "final_since_korean_added": true,
+    "final_story_korean_added": true,
+    "main_final_slogan_preserved": true,
+    "korea_japan_updated": true,
+    "journey_auto_preserved": true,
+    "ten_years_preserved": true
+  }
+}

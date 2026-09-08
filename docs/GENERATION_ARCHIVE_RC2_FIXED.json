@@ -1,0 +1,13 @@
+{
+  "version": "Generation Archive RC2 Fixed",
+  "fixes": [
+    "Static fallback cards in HTML",
+    "Robust JavaScript rendering with replaceChildren",
+    "Cards visible without animation",
+    "Progressive reveal as non-blocking enhancement",
+    "Required DOM element validation"
+  ],
+  "eras": 4,
+  "archive_images": 18,
+  "actual_photos_only": true
+}

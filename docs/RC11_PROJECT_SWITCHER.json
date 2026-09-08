@@ -1,0 +1,15 @@
+{
+  "version": "RC11 Project Switcher",
+  "changes": [
+    "Added Students Care / AutoTrash switcher inside the detail viewer",
+    "Project can be changed without scrolling back to the top",
+    "Current Story DNA stage is preserved when switching projects",
+    "Top project-step selection and lower detail viewer remain synchronized",
+    "Switcher uses two compact project cards"
+  ],
+  "behavior": {
+    "switch_project": "Changes image, title, description and selected project in place",
+    "preserve_stage": true,
+    "preserve_scroll_position": true
+  }
+}

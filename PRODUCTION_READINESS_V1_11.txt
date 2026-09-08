@@ -1,0 +1,24 @@
+OSOF WEBSITE V1.11 — PRODUCTION READY CANDIDATE
+
+V1.10 디자인/레이아웃/문구/인터랙션 유지.
+Verification 제거, Archive 대형 Base64 이미지 외부화, JPEG EXIF 제거, robots.txt/_headers/404 추가.
+최종 도메인 확정 후 sitemap.xml/canonical/og:url을 추가해야 함.
+
+{
+  "verification_removed": true,
+  "large_archive_base64_removed": true,
+  "externalized_archive_images": 173,
+  "opening_preserved": true,
+  "journey_preserved": true,
+  "generations_preserved": true,
+  "divider_fix_preserved": true,
+  "broken_refs": 0
+}
+
+{
+  "site_size_mb": 39.96,
+  "archive_html_mb": 0.06,
+  "file_count": 350,
+  "externalized_archive_images": 173,
+  "jpeg_exif_stripped": 11
+}

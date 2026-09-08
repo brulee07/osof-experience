@@ -1,0 +1,46 @@
+{
+  "build": "OSOF Experience Verification Build v1.0",
+  "mode": "internal",
+  "persistence": "browser localStorage",
+  "items": [
+    {
+      "year": "2018",
+      "activity": "졸업생 멘토링 정착",
+      "photo": "KakaoTalk_20191029_134746668.jpg",
+      "status": "approved"
+    },
+    {
+      "year": "2021",
+      "activity": "협업 문화의 정착",
+      "photo": "기존 후보 이미지",
+      "status": "pending"
+    },
+    {
+      "year": "2022",
+      "activity": "FIRST Championship Houston",
+      "photo": "20220422_170347 (1).jpg",
+      "status": "approved"
+    },
+    {
+      "year": "2025",
+      "activity": "FTC Premier Event · Canada",
+      "photo": "1763108202832.jpg",
+      "status": "approved"
+    },
+    {
+      "year": "2025",
+      "activity": "WRO Slovenia",
+      "photo": "기존 WRO 실제 사진",
+      "status": "approved"
+    },
+    {
+      "year": "2025",
+      "activity": "제20회 International Robot Contest",
+      "photo": "!!award_certificate.jpg",
+      "status": "approved"
+    }
+  ],
+  "known_pending": [
+    "2021 협업 문화의 정착: 실제 2021 촬영 사진 추가 검증 필요"
+  ]
+}

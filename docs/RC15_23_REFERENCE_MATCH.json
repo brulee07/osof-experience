@@ -1,0 +1,11 @@
+{
+  "version": "RC15.23 Reference Match",
+  "goal": "Match the user's approved first reference image in the real homepage.",
+  "changes": [
+    "Rebuilt the transition into one compact continuous composition.",
+    "The Next Story, four teaser cards, and the epilogue orbit preview now touch vertically with no large blank gap.",
+    "Added a static 05–18 orbit preview directly below the four large cards to reproduce the approved visual.",
+    "The full interactive 18-memory sequence remains intact immediately after this composition.",
+    "Removed legacy teaser fade behavior from the reference-match scene."
+  ]
+}

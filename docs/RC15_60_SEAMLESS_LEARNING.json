@@ -1,0 +1,20 @@
+{
+  "version": "RC15.60 SEAMLESS LEARNING",
+  "baseline": "RC15.59 LEARNING TRANSITION BLEND",
+  "purpose": "Remove the remaining horizontal seam between the Learning Together title scene and the classroom-image scene.",
+  "implementation": [
+    "Removed border/shadow sources at the transition boundary.",
+    "Moved the next scene 190px upward behind the Learning Together scene.",
+    "Extended a 300px navy-to-transparent gradient veil over the classroom image.",
+    "Added a second 270px local image fade to eliminate the rectangular top edge.",
+    "Reduced excess lower whitespace while retaining title breathing room."
+  ],
+  "validation": {
+    "Learning Together preserved": true,
+    "Journey automation preserved": true,
+    "Ten years preserved": true,
+    "WE TRY AGAIN preserved": true,
+    "Bilingual generation message preserved": true,
+    "RC15.60 seamless CSS added": true
+  }
+}

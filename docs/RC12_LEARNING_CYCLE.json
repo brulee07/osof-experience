@@ -1,0 +1,22 @@
+{
+  "version": "RC12 OSOF Learning Cycle",
+  "changes": [
+    "Five-card collage replaced with a sequential flow layout",
+    "LEARN is the opening hero card",
+    "BUILD and SHARE are paired process cards",
+    "MENTOR is emphasized as the generational bridge",
+    "GROW is a full-width conclusion card",
+    "A cyan flow line draws through the sequence",
+    "The cycle returns visually toward the next generation"
+  ],
+  "flow": [
+    "LEARN",
+    "BUILD",
+    "SHARE",
+    "MENTOR",
+    "GROW",
+    "NEXT GENERATION",
+    "LEARN"
+  ],
+  "status": "Review candidate"
+}

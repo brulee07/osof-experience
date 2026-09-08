@@ -1,0 +1,17 @@
+{
+  "version": "RC9 Learning → Building Flow",
+  "changes": [
+    "Ask / Build / Test removed from the end of Learning Together",
+    "A concise transition sentence now connects learning to building",
+    "Ask / Build / Test moved below the Building Together hero",
+    "Section renamed to How We Build Together",
+    "Duplicate Building Together title removed from the transition"
+  ],
+  "flow": [
+    "Learning Together",
+    "What we learned together, we began to build together.",
+    "Building Together",
+    "How We Build Together: Ask / Build / Test",
+    "Building project stories"
+  ]
+}

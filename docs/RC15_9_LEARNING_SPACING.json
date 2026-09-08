@@ -1,0 +1,6 @@
+{
+  "version": "RC15.9 Learning Together Spacing",
+  "change": "Increased space between the Learning Together hero title and its first body paragraph.",
+  "rule": "Title-to-body 34–44px; body-to-question 26–30px.",
+  "goal": "Match the visual rhythm of the Building Together hero without changing typography or image."
+}

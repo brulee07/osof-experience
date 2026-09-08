@@ -1,0 +1,24 @@
+{
+  "version": "RC15.53 Complete Tall Orbit",
+  "baseline": "RC15.51 QA FULL",
+  "method": "Rebuilt orbit using container height and top-percent coordinates only.",
+  "freeze": [
+    "photo widths",
+    "photo horizontal positions",
+    "central typography",
+    "The Next Story section"
+  ],
+  "changed": [
+    "epilogue frame height to 1350px desktop",
+    "ellipse vertical radius",
+    "m05–m18 top percentages"
+  ],
+  "validation": {
+    "all_m05_m18_present": true,
+    "all_image_files_present": true,
+    "all_18_labels_present": true,
+    "frame_height_1350": true,
+    "no_translateY_in_new_override": true,
+    "central_copy_preserved": true
+  }
+}

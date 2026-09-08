@@ -1,0 +1,18 @@
+{
+  "version": "RC15.35 Target Screen",
+  "target": "/mnt/data/스크린샷 2026-08-10 142753.png",
+  "decision": "Proceed without the left explanation panel and match the user's target screen directly.",
+  "changes": [
+    "Top four images occupy the same broad grouped proportions as the target screenshot.",
+    "Lower actual Memory Orbit is arranged around a cyan ellipse in the same visible screen.",
+    "Ten years / Countless attempts is centered to match the target.",
+    "No left explanation rail and no duplicate static epilogue.",
+    "The full interactive sequence still resumes after scrolling."
+  ],
+  "validation": {
+    "single_epilogue": true,
+    "single_teaser": true,
+    "single_orbit": true,
+    "no_split_rail": true
+  }
+}

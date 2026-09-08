@@ -1,0 +1,19 @@
+OSOF WEBSITE V1.3 RELEASE CANDIDATE
+
+V1.2의 디자인·스토리·인터랙션을 유지하고 공개 준비용 메타정보와 접근성 보완만 추가했습니다.
+
+{
+  "checks": {
+    "all_assets_tree_present": true,
+    "experience_archive_link": true,
+    "archive_experience_link": true,
+    "journey_auto_code": true,
+    "archive_174_photos": true,
+    "wro_merged": true,
+    "girl_dream_updated": true
+  },
+  "broken_index_refs": [],
+  "broken_archive_refs": [],
+  "duplicate_ids_index": [],
+  "duplicate_ids_archive": []
+}

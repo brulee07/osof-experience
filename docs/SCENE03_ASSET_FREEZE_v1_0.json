@@ -1,0 +1,63 @@
+{
+  "version": "Release Step04 Freeze v1.1",
+  "principles": [
+    "Actual user-provided evidence first",
+    "No duplicate Students Care stage image",
+    "One image equals one documented role",
+    "Generated/reconstructed imagery only when no actual record exists"
+  ],
+  "students_care": {
+    "observe": {
+      "file": "care_observe.jpg",
+      "type": "actual photo",
+      "sha256": "2345b2d21b6528dba194423645c2a003c891d62a5dd4b569a6ae91387f0641e0"
+    },
+    "understand": {
+      "file": "care_understand.jpg",
+      "type": "actual photo",
+      "sha256": "0f403671d1aeb9cbff74cdabce94bebc1d2b14ae91e8ad490119c071af628743"
+    },
+    "build": {
+      "file": "care_build.png",
+      "type": "actual produced material",
+      "sha256": "8fac6fb07c778038fe722b6a1baf964665453ceabf82e139a46e792ae424dd76"
+    },
+    "improve": {
+      "file": "care_improve.jpg",
+      "type": "actual produced material",
+      "sha256": "f6a283fec50b5cfd09ffd87cce4994fe6aed97d6bdefcd70f703451bb38b2876"
+    },
+    "share": {
+      "file": "care_share.jpg",
+      "type": "actual photo",
+      "sha256": "c90f2dd74d9a233ad9d0055124ffa292aefec040f356b1ac932dadea2f0de4c1"
+    }
+  },
+  "autotrash": {
+    "observe": {
+      "file": "autotrash_observe_reconstruction.jpg",
+      "type": "reconstruction",
+      "sha256": "591c97276f94427ca6328643847247ae3668428cf1a0fd589edc3248d096d8c9"
+    },
+    "understand": {
+      "file": "auto_understand.jpg",
+      "type": "edited actual photo",
+      "sha256": "2983b5655f16ebf39b0bdf4a9086de988647159d09d57bd8f00bb2670322b87e"
+    },
+    "build": {
+      "file": "auto_build.png",
+      "type": "actual photo",
+      "sha256": "c6f8274cc32af2c9c0f089a6c95ad86ba3552329c47da268bc6eeaf564738e3d"
+    },
+    "improve": {
+      "file": "auto_improve.png",
+      "type": "actual photo",
+      "sha256": "e2f4daf89c4e82d0fd24d3f21283239ff9dcee5b1ce37570c8ad38f63dd0fa3f"
+    },
+    "share": {
+      "file": "auto_share.jpg",
+      "type": "actual photo",
+      "sha256": "489b57e71dca61628649ed3bf20ec3f25775f6188d6107a665f436fb36ab6ca6"
+    }
+  }
+}

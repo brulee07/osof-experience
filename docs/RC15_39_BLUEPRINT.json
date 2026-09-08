@@ -1,0 +1,13 @@
+{
+  "version": "RC15.39 Blueprint",
+  "reference": "/mnt/data/a_widescreen_dark_themed_web_graphic_layout_screen.png",
+  "design_rule": "One 100svh coordinate system: top 42% title+01-04, lower 58% actual 05-18 orbit.",
+  "changes": [
+    "Moved The Next Story and 01–04 inside the actual sticky memory stage",
+    "Separated title and photo row with fixed vertical zones",
+    "Enlarged 05–18 cards",
+    "Added cyan ellipse and nodes",
+    "Kept click pulse on 01–04",
+    "Handoff to full interactive orbit after initial composition"
+  ]
+}

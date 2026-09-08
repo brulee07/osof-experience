@@ -1,0 +1,21 @@
+{
+  "version": "RC15.24 Single Epilogue",
+  "validation": {
+    "single_ten_years": true,
+    "no_static_composition": true,
+    "has_teaser_4": true,
+    "has_actual_orbit": true
+  },
+  "final_flow": [
+    "The Next Story",
+    "four large teaser memories 01–04",
+    "one actual interactive Ten years / Memory Orbit only",
+    "while teaser is visible, orbit shows 05–18",
+    "after teaser fade, 01–04 join the real 18-memory orbit"
+  ],
+  "removed": [
+    "duplicated static epilogue preview",
+    "second Ten years screen",
+    "large blank separation caused by duplicated composition"
+  ]
+}

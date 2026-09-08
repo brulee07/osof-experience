@@ -1,0 +1,10 @@
+{
+  "version": "RC15.18 Staggered Preview",
+  "changes": [
+    "Enlarged the four teaser images above the epilogue.",
+    "Changed the preview from a rigid straight row to a gentle staggered wave.",
+    "Made the middle two images slightly larger and higher than the outer images.",
+    "Kept the four-image fade-out handoff from RC15.17.",
+    "Did not alter the 18-image Memory Orbit."
+  ]
+}

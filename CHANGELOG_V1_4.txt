@@ -1,0 +1,28 @@
+OSOF WEBSITE V1.4 — PEOPLE TRANSITION
+
+변경 이유
+PEOPLE JOURNEY에서 이미 Learn → Build → Share → Mentor 과정을 실제 사진과 함께 충분히 설명한 뒤,
+How We Grow Together · OSOF Learning Cycle에서 같은/유사 사진과 내용을 다시 반복하던 구조를 정리했습니다.
+
+변경
+- 기존 OSOF Learning Cycle 사진 카드 5개 제거
+- The people remain. 문장은 유지하고 전환 장면의 중심 메시지로 강화
+- 사진 없는 타이포그래피 중심 전환 화면으로 변경
+- 메시지 흐름:
+  경험을 함께 배움 → 사람에게 남음 → 다음 세대로 이어짐
+- 이후 기존 콘텐츠와 Generations는 유지
+
+정적 검증
+{
+  "people_journey_preserved": true,
+  "duplicated_cycle_removed": true,
+  "duplicated_cycle_images_removed_from_markup": true,
+  "people_remain_present": true,
+  "new_english_bridge": true,
+  "new_korean_bridge": true,
+  "next_content_preserved": true,
+  "generations_preserved": true
+}
+
+scene05.js cycle references:
+const cycle = document.querySelector('.scene05__cycle');

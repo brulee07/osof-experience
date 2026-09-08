@@ -1,0 +1,10 @@
+{
+  "version": "RC15.19 Stagger Visible",
+  "fixes": [
+    "The four teaser cards remain visible at the transition seam instead of fading too early.",
+    "Outer cards are lower and smaller; middle cards are higher and larger.",
+    "Added 01–04/year labels to the teaser cards.",
+    "Delayed the handoff fade until the Looking Back scene has clearly entered.",
+    "Lowered the initial orbit archive slightly so it does not replace the teaser row."
+  ]
+}

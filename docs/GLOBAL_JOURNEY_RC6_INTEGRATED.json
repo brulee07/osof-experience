@@ -1,0 +1,19 @@
+{
+  "version": "Global Journey RC6 Integrated",
+  "changes": [
+    "Continue arrow enlarged to 64px circular cue",
+    "World map, journey navigation, story and real photo combined into one screen",
+    "Current journey progress added",
+    "Map remains the primary visual",
+    "Selected event information updates beside map",
+    "Existing real photos and chronological route retained"
+  ],
+  "story_order": [
+    "Houston",
+    "Japan",
+    "Slovenia",
+    "Canada",
+    "Sydney"
+  ],
+  "next": "Visual QA and minor spacing adjustments"
+}

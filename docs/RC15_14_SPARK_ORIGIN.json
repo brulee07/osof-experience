@@ -1,0 +1,11 @@
+{
+  "version": "RC15.14 Spark Origin",
+  "concept": "Everything started from this point.",
+  "changes": [
+    "Kept Jeonnam Gwangju as an abstract origin point rather than adding a Korea map.",
+    "Added subtle horizontal and vertical coordinate axes around the cyan origin dot.",
+    "Added two low-opacity concentric origin circles.",
+    "Changed the expanding pulse to a one-time entrance animation instead of a repeating radar effect.",
+    "Preserved JEONNAM GWANGJU / Where every journey begins."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": "RC14.5 Year-grouped Memory Sequence",
+  "issue": "The sliding five-photo window intentionally overlapped adjacent archive items, which made the same photo appear across multiple year labels.",
+  "fix": "Changed the sequence from an overlapping image window to strict year-based groups.",
+  "behavior": [
+    "2015–2026 is divided into discrete year chapters",
+    "Only photos belonging to the active year are visible",
+    "Unused photo slots are hidden instead of retaining an earlier image",
+    "Years with multiple real photos can show several images at once",
+    "Year, photos and progress bar change from the same scroll index"
+  ],
+  "js_syntax_ok": true,
+  "missing_assets": []
+}

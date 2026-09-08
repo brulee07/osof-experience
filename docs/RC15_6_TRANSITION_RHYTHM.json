@@ -1,0 +1,16 @@
+{
+  "version": "RC15.6 Transition Rhythm",
+  "design_rule": "Divider is the punctuation mark that closes the preceding scene.",
+  "spacing": {
+    "closing_space": "72px",
+    "opening_space": "64px",
+    "divider": "1px shared scene divider"
+  },
+  "changes": [
+    "Scene 02 transition divider moved into the Scene 02 content flow",
+    "Scene 03 conclusion divider moved into the Scene 03 content flow",
+    "Removed duplicate top borders from following scenes",
+    "Matched closing-space rhythm between 'What we learned together...' and 'Different Problems. Same DNA...'",
+    "Reduced excessive space between 'Every generation becomes the next mentor.' and 'Projects become experiences.'"
+  ]
+}

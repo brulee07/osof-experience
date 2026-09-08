@@ -1,0 +1,23 @@
+OSOF WEBSITE V1.10 — EXACT DIVIDER REMOVAL
+
+실제 원인:
+1. .scene02__transition::after
+   - What we learned together... 화면 하단의 full-width 1px 선
+2. .scene03__conclusion::after
+   - Together We Build. 화면 하단의 full-width 1px 선
+
+수정:
+- 위 두 ::after 가상 요소만 제거
+- 이미지, 레이아웃, 글자, 여백, 배경, 인터랙션은 변경하지 않음
+
+검증:
+{
+  "first_target_present": true,
+  "second_target_present": true,
+  "exact_scene02_override": true,
+  "exact_scene03_override": true,
+  "opening_script_preserved": true,
+  "global_journey_preserved": true,
+  "generations_preserved": true,
+  "archive_link_preserved": true
+}

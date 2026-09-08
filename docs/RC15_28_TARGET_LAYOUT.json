@@ -1,0 +1,19 @@
+{
+  "version": "RC15.28 Target Layout",
+  "reference": "User-approved composition with The Next Story and the real epilogue visible in one desktop viewport.",
+  "changes": [
+    "Removed the leftover ONE COMMUNITY / CONNECTED BY LEARNING closing row that was shifting the entire transition downward.",
+    "Compressed the title/subtitle/Korean copy/vertical cue spacing.",
+    "Reduced teaser-row height while preserving the arch composition.",
+    "Kept the 2018 image fully contained.",
+    "Pulled the actual interactive orbit/title upward so it begins immediately below the four teaser cards.",
+    "No static duplicate epilogue was added."
+  ],
+  "validation": {
+    "legacy_closing_removed": true,
+    "connected_by_learning_removed_here": true,
+    "single_ten_years": true,
+    "single_teaser_block": true,
+    "actual_orbit_present": true
+  }
+}

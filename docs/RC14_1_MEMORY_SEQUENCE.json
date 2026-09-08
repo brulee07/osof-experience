@@ -1,0 +1,8 @@
+{
+  "version": "RC14.1 Memory Sequence",
+  "change": "Replaced the five-photo static epilogue collage with a scroll-driven archive sequence.",
+  "archive_images": 18,
+  "years": "2015–2026",
+  "behavior": "Five images remain visible at once while the visible window advances through the archive; memories fade before What Remains.",
+  "principle": "Time is experienced through changing real photographs rather than a static collage."
+}

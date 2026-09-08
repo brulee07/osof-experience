@@ -1,0 +1,11 @@
+{
+  "version": "RC3 Global Journey",
+  "changes": [
+    "2021 협업 문화의 정착 실제 사진 반영",
+    "전체 Deep Navy 배경 시스템 통일",
+    "Global Journey 인터랙티브 지도 추가",
+    "Japan / Houston / Slovenia / Edmonton / Sydney 연결",
+    "기존 Verification Build 유지"
+  ],
+  "status": "candidate"
+}

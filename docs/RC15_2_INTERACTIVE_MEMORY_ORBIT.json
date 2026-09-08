@@ -1,0 +1,13 @@
+{
+  "version": "RC15.2 Interactive Memory Orbit",
+  "changes": [
+    "Removed fullscreen-photo presentation",
+    "All 18 photos are visible from the beginning",
+    "Photos arranged clockwise around the central statement",
+    "Central statement remains visible at all times",
+    "Scroll activates each memory with a brief scale-up and return",
+    "Clicking or keyboard-activating any photo triggers the same emphasis effect",
+    "Progress ticks are synchronized with active memory"
+  ],
+  "js_syntax_ok": true
+}

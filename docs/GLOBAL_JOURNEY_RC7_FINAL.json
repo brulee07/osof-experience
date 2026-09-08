@@ -1,0 +1,14 @@
+{
+  "version": "Global Journey RC7 Final",
+  "changes": [
+    "Journey navigation retained at top",
+    "Event copy and original-ratio photo stacked vertically",
+    "Photo crop removed with object-fit contain",
+    "All network routes illuminate at journey ending",
+    "Jeonnam Gwangju remains as the final active origin",
+    "1–2 second emotional pause added",
+    "The Next Story bridge introduced"
+  ],
+  "status": "Freeze candidate",
+  "next": "Visual QA before Global Journey Freeze v1.0"
+}

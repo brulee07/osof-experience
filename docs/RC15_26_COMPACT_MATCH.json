@@ -1,0 +1,15 @@
+{
+  "version": "RC15.26 Compact Match",
+  "changes": [
+    "Removed the legacy 170px bottom padding from Global Journey.",
+    "Compressed The Next Story title/subtitle spacing.",
+    "Reduced teaser-card heights and placed them directly on the scene boundary.",
+    "Pulled the actual interactive epilogue upward to visually attach to the teaser row.",
+    "Kept only one Ten years / interactive Memory Orbit."
+  ],
+  "validation": {
+    "single_ten_years": true,
+    "single_teaser_block": true,
+    "actual_orbit_present": true
+  }
+}

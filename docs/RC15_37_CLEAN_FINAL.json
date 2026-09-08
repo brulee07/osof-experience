@@ -1,0 +1,22 @@
+{
+  "version": "RC15.37 Clean Final",
+  "reason": "Removed accumulated conflicting RC15.16–RC15.36 overrides and rebuilt the transition once from the stable base.",
+  "target": "User's supplied second reference screenshot.",
+  "changes": [
+    "Title/subtitle sit in a dedicated clear zone; upper cards cannot cover text.",
+    "All four upper cards show index/year labels.",
+    "Upper card click/keyboard activation enlarges to 112% and returns after 620ms.",
+    "Lower orbit photos are materially larger and positioned tightly around a cyan ellipse.",
+    "Only one real Memory Orbit remains.",
+    "No left description rail in the reference-composition intro."
+  ],
+  "validation": {
+    "single_teaser_block": true,
+    "single_real_epilogue": true,
+    "single_orbit": true,
+    "no_split_rail": true,
+    "four_year_labels": true,
+    "legacy_overrides_removed_global": true,
+    "legacy_overrides_removed_epilogue": true
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "version": "RC15.41 Visible Exact",
+  "root_cause": "The new exact section accidentally retained the old global-journey__climax class and data-global-climax hook, so legacy CSS kept it hidden.",
+  "fix": [
+    "Removed global-journey__climax class.",
+    "Removed data-global-climax hook.",
+    "Forced the exact section into normal document flow.",
+    "Allowed the 16:9 section to break out of the old 1600px max-width container."
+  ],
+  "validation": {
+    "no_old_climax_class_on_exact": true,
+    "no_data_global_climax_on_exact": true,
+    "exact_section_present": true,
+    "the_next_story_present": true,
+    "ten_years_present": true,
+    "all_css_exists": true
+  }
+}

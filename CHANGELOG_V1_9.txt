@@ -1,0 +1,17 @@
+OSOF WEBSITE V1.9 — REMOVE SECTION LINES
+
+수정:
+- 'What we learned together...' 다음 전환부의 가로 수평선 제거
+- 'Together We Build.' 다음 전환부의 가로 수평선 제거
+- 섹션 간 여백과 기존 배경 흐름은 유지
+- 문구, 사진, 오프닝, 인터랙션, Generations, Archive는 변경하지 않음
+
+검증:
+{
+  "learning_building_present": true,
+  "together_we_build_present": true,
+  "opening_script_present": true,
+  "generations_present": true,
+  "redundant_people_statement_absent": true,
+  "divider_override_added": true
+}

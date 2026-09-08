@@ -1,0 +1,22 @@
+{
+  "version": "RC15.56 PROLOGUE CLARITY",
+  "baseline": "RC15.55 FINAL QA",
+  "changes": [
+    {
+      "from": "2016 · DCT LAB",
+      "to": "DCT LAB · OUR FIRST SPACE"
+    },
+    {
+      "from": "함께 배우는 공간의 시작",
+      "to": "함께 배우는 공간"
+    }
+  ],
+  "intent": "Opening Together screen is a thematic prologue; the following OSOF foundation screen remains the chronological beginning.",
+  "validation": {
+    "opening_2016_dct_removed": true,
+    "opening_first_space_present": true,
+    "foundation_story_preserved": true,
+    "journey_preserved": true,
+    "ten_years_preserved": true
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "version": "RC15.50 FINAL",
+  "status": "Final production build",
+  "changes": [
+    "Enlarged the OSOF mark in the closing scene.",
+    "Preserved WE TRY AGAIN., SINCE 2015, and final sentence.",
+    "Preserved WHAT REMAINS without the decorative connector.",
+    "No other layout changes applied."
+  ],
+  "validation": {
+    "OSOF_mark_present": true,
+    "WE_TRY_AGAIN_present": true,
+    "SINCE_2015_present": true,
+    "final_sentence_present": true,
+    "WHAT_REMAINS_present": true,
+    "connector_removed": true
+  }
+}

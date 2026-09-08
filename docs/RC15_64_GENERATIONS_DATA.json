@@ -1,0 +1,43 @@
+{
+  "version": "RC15.64 GENERATIONS DATA",
+  "source": "오소프 명단.xlsx",
+  "public_fields": [
+    "기수",
+    "입학연도",
+    "이름",
+    "재학/졸업",
+    "주요 활동(Q열)"
+  ],
+  "excluded_private_fields": [
+    "내신성적",
+    "대학교/학과",
+    "현재",
+    "연락처",
+    "기타"
+  ],
+  "member_counts": {
+    "0": 1,
+    "1": 17,
+    "2": 10,
+    "3": 14,
+    "4": 9,
+    "5": 8,
+    "6": 13,
+    "7": 7,
+    "8": 10,
+    "9": 8,
+    "10": 11,
+    "11": 7,
+    "12": 9
+  },
+  "major_activity_records": 92,
+  "validation": {
+    "tabs_0_to_12": true,
+    "founder_oh_yoonjae": true,
+    "activity_records": 92,
+    "phone_numbers_not_embedded": true,
+    "grades_not_embedded": true,
+    "assets_preserved": true,
+    "journey_js_preserved": true
+  }
+}

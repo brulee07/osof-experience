@@ -1,0 +1,15 @@
+{
+  "version": "RC15.49 Remove Remains Connector",
+  "changes": [
+    "Removed the decorative vertical cyan line above WHAT REMAINS.",
+    "Removed the cyan endpoint dot.",
+    "Kept WHAT REMAINS typography and reveal sequence.",
+    "Kept the final WE TRY AGAIN chapter unchanged."
+  ],
+  "validation": {
+    "connector_markup_removed": true,
+    "what_remains_preserved": true,
+    "answer_preserved": true,
+    "final_preserved": true
+  }
+}

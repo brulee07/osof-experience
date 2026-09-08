@@ -1,0 +1,19 @@
+OSOF WEBSITE V1.6 — CLEAN PEOPLE ENDING
+
+중복 서사 제거:
+- 유지: Every project ends. / But people don't.
+- 제거: Projects become experiences. / Experiences become people. / People build the next OSOF.
+- 다음 화면을 Generations.로 바로 연결.
+
+최종 흐름:
+PEOPLE JOURNEY → Every project ends. But people don't. → Generations.
+
+{
+  "every_project_ends_kept": true,
+  "but_people_dont_kept": true,
+  "redundant_projects_statement_removed": true,
+  "redundant_experiences_statement_removed": true,
+  "redundant_next_osof_removed": true,
+  "generations_kept": true,
+  "archive_kept": true
+}

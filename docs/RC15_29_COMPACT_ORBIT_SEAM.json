@@ -1,0 +1,17 @@
+{
+  "version": "RC15.29 Compact Orbit Seam",
+  "changes": [
+    "Changed the actual interactive Memory Orbit initial viewport to 56–58svh on desktop.",
+    "Removed the left status gutter and bottom progress only in the initial combined state.",
+    "Used the full width for memories 05–18 so the orbit visually attaches to the four teaser cards.",
+    "Kept 01–04 hidden in the orbit until the teaser row fades.",
+    "Restores the existing full-screen interactive orbit after handoff.",
+    "No duplicate/static epilogue was added."
+  ],
+  "validation": {
+    "single_ten_years": true,
+    "single_teaser_block": true,
+    "single_memory_archive": true,
+    "no_static_epilogue_copy": true
+  }
+}

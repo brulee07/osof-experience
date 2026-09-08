@@ -1,0 +1,9 @@
+{
+  "version": "RC13 Cycle Ending Polish",
+  "changes": [
+    "Removed the upward arrow that could be mistaken for a scroll-to-top button",
+    "Retained the generational message and upper arc",
+    "Added a subtle cyan light movement across the arc",
+    "Kept the ending non-interactive and message-centered"
+  ]
+}

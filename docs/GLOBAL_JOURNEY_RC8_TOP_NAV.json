@@ -1,0 +1,11 @@
+{
+  "version": "Global Journey RC8 Top Navigation",
+  "changes": [
+    "Journey progress and five destinations moved into one full-width top bar",
+    "Top bar spans both world map and event story",
+    "Map and event story remain in a two-column content panel",
+    "Active stage indicator moved to bottom edge on desktop",
+    "Existing interactions, photos, routes and ending retained"
+  ],
+  "status": "Review candidate"
+}

@@ -1,0 +1,10 @@
+{
+  "version": "RC15.12 Global Journey Typography",
+  "changes": [
+    "Applied the established three-level typography hierarchy to Global Journey.",
+    "Main title remains white.",
+    "English lead is cyan.",
+    "Korean supporting copy uses the same bright supporting white (#e4edf6) rather than muted gray.",
+    "Kept Jeonnam-Gwangju wording and existing map/event interaction intact."
+  ]
+}

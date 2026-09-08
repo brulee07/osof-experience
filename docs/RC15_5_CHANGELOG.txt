@@ -1,0 +1,2 @@
+Removed Scene 04 RC note / Learn.Build.Share.Mentor bridge.
+Scene 04 now flows directly into Scene 05: Every project ends. But people don't.

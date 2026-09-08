@@ -1,0 +1,9 @@
+{
+  "version": "RC12.2 No Vertical Dividers",
+  "changes": [
+    "Removed the visible cyan vertical divider beside LEARN",
+    "Removed the vertical divider between BUILD and SHARE",
+    "Retained spacing between cards using grid gap only",
+    "Kept subtle top and bottom borders for card separation"
+  ]
+}

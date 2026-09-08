@@ -1,0 +1,10 @@
+{
+  "name": "osof-experience",
+  "version": "1.0.0",
+  "private": false,
+  "description": "OSOF EXPERIENCE — Celebrating 10 Years of Growing Together",
+  "scripts": {
+    "start": "python -m http.server 8080"
+  },
+  "license": "UNLICENSED"
+}

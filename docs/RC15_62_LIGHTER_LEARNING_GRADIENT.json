@@ -1,0 +1,19 @@
+{
+  "version": "RC15.62 LIGHTER LEARNING GRADIENT",
+  "baseline": "RC15.61 TRUE SEAMLESS LEARNING",
+  "changes": [
+    "Reduced top gradient opacity over the classroom photo.",
+    "Reduced photo-side fade height from 360px to 235px.",
+    "Reduced previous-scene fade height from 310px to 245px.",
+    "Reduced scene overlap from 210px to 170px.",
+    "Preserved seamless visual continuity while revealing the student's face and upper body sooner."
+  ],
+  "validation": {
+    "learning_section_present": true,
+    "learning_together_present": true,
+    "journey_auto_preserved": true,
+    "ten_years_preserved": true,
+    "final_slogan_preserved": true,
+    "lighter_gradient_added": true
+  }
+}

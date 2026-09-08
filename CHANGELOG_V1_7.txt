@@ -1,0 +1,39 @@
+OSOF WEBSITE V1.7 — SCRIPT REPAIR
+
+원인:
+V1.6에서 중복 문장 화면을 제거할 때 해당 화면 뒤에 위치하던 공통 JavaScript <script> 태그까지
+함께 삭제되어 opening.js가 실행되지 않았습니다. 그 결과 오프닝이 8.2초 후 종료되지 않고
+첫 심볼 화면에 고정되었습니다.
+
+수정:
+- opening.js 및 scene01~05.js 복구
+- verification.js, global-journey.js 복구
+- the-spark.js 및 epilogue 관련 스크립트 복구
+- V1.6에서 의도적으로 제거한 중복 문장 화면은 다시 넣지 않음
+- Generations 유지
+
+검증:
+{
+  "opening_js_restored": true,
+  "scene_scripts_restored": true,
+  "global_journey_restored": true,
+  "epilogue_scripts_restored": true,
+  "generations_kept": true,
+  "redundant_statement_still_removed": true,
+  "people_ending_kept": true
+}
+
+Scripts:
+./js/opening.js
+./js/scene01.js
+./js/scene02.js
+./js/scene03.js
+./js/scene04.js
+./js/scene05.js
+./js/verification.js
+./js/global-journey.js
+./js/the-spark.js
+./js/epilogue.js
+./js/epilogue-reference.js
+./js/exact-epilogue.js
+js/generations.js

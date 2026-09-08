@@ -1,0 +1,20 @@
+{
+  "version": "Global Journey RC5 Polish",
+  "changes": [
+    "The Spark bridge transition",
+    "Darker map tone",
+    "Fiber-optic route glow",
+    "Paced automatic journey",
+    "Synchronized story and photo",
+    "Final climax overlay",
+    "Replay journey control"
+  ],
+  "story_order": [
+    "Houston",
+    "Japan",
+    "Slovenia",
+    "Canada",
+    "Sydney"
+  ],
+  "next": "The Next Story"
+}

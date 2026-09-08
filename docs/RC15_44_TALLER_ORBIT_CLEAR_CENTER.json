@@ -1,0 +1,18 @@
+{
+  "version": "RC15.44 Taller Orbit / Clear Center",
+  "changes": [
+    "Increased only the vertical radius of the lower ellipse.",
+    "Moved cards 10–15 further down along the lower arc.",
+    "Preserved horizontal orbit width.",
+    "Preserved The Next Story and Ten years typography.",
+    "Added a subtle center safe zone so photographs cannot visually collide with the central copy."
+  ],
+  "validation": {
+    "the_next_story_preserved": true,
+    "ten_years_preserved": true,
+    "all_18_cards_preserved": true,
+    "taller_orbit_rule_added": true,
+    "bottom_cards_lowered": true,
+    "center_safe_zone_added": true
+  }
+}

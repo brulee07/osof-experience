@@ -1,0 +1,15 @@
+{
+  "version": "RC14.3 Memory Sticky Fix",
+  "root_cause": "The .epilogue parent had overflow:hidden. That made the sticky memory viewport fail, so the sticky stage scrolled away while only the year/progress logic continued.",
+  "fixes": [
+    "Changed Epilogue vertical overflow to visible while clipping horizontal overflow",
+    "Forced memory sequence container to allow sticky positioning",
+    "Kept the memory viewport sticky for the full scroll sequence",
+    "Kept all five photo slots visible during the sequence",
+    "Delayed fade-out until the final 8% of the sequence"
+  ],
+  "js_syntax_check": {
+    "ok": true,
+    "message": "OK"
+  }
+}

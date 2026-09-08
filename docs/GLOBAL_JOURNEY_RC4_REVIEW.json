@@ -1,0 +1,20 @@
+{
+  "version": "Global Journey RC4 Review",
+  "map": "Natural Earth realistic world silhouette",
+  "projection": "Equirectangular",
+  "story_order": [
+    "Houston 2022",
+    "Japan 2024",
+    "Slovenia 2025",
+    "Canada 2025",
+    "Sydney 2026"
+  ],
+  "real_photos": true,
+  "motion": [
+    "Route draws from Jeonnam Gwangju",
+    "Completed routes remain visible",
+    "Jeonnam Gwangju stays highlighted",
+    "Story and photo transition per destination"
+  ],
+  "purpose": "Intermediate visual and interaction review"
+}

@@ -1,0 +1,1 @@
+.skip-link{position:fixed;z-index:10000;top:10px;left:10px;transform:translateY(-160%);padding:10px 14px;border-radius:8px;background:#eef6ff;color:#06111f;font:700 13px/1 system-ui,sans-serif;text-decoration:none}.skip-link:focus{transform:translateY(0)}a:focus-visible,button:focus-visible{outline:2px solid #31d8f3;outline-offset:4px}

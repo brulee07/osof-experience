@@ -1,0 +1,8 @@
+{
+  "version": "RC15.1 Fullscreen to Memory Orbit",
+  "interaction": "Each of 18 photos appears full-screen, then settles into an accumulating counter-clockwise memory orbit around the central epilogue statement.",
+  "order": "starts lower-left and accumulates counter-clockwise around the center",
+  "photos": 18,
+  "js_syntax_ok": true,
+  "missing_assets": []
+}

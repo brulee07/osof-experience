@@ -1,0 +1,19 @@
+{
+  "version": "RC15.59 LEARNING TRANSITION BLEND",
+  "baseline": "RC15.58 GENERATION BILINGUAL",
+  "changes": [
+    "Removed visible hard boundary styling at the Learning Together transition.",
+    "Overlapped the following image scene upward by about 120px.",
+    "Added a dark-navy-to-transparent gradient bridge across the scene boundary.",
+    "Slightly reduced the excessive lower whitespace in the Learning Together transition.",
+    "Preserved existing content, Journey automation, Ten years, and final epilogue."
+  ],
+  "validation": {
+    "learning_together_preserved": true,
+    "journey_auto_preserved": true,
+    "ten_years_preserved": true,
+    "final_slogan_preserved": true,
+    "generation_bilingual_preserved": true,
+    "blend_css_added": true
+  }
+}

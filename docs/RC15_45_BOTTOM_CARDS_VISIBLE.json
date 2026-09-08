@@ -1,0 +1,18 @@
+{
+  "version": "RC15.45 Bottom Cards Fully Visible",
+  "changes": [
+    "Removed the negative bottom offset from the orbit.",
+    "Kept the ellipse vertically tall but inside the frame.",
+    "Raised the lower arc card centers so the cards are fully visible.",
+    "Added real bottom padding to the 16:9 frame.",
+    "Preserved card sizes, central typography, and all 18 labels."
+  ],
+  "validation": {
+    "the_next_story_preserved": true,
+    "ten_years_preserved": true,
+    "all_18_cards_preserved": true,
+    "bottom_safe_positions_added": true,
+    "bottom_padding_added": true,
+    "orbit_no_negative_bottom": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "version": "RC15.17 Epilogue Handoff",
+  "approved_composition": "The Next Story + four preview memories → seam overlap → Looking Back + 18-memory orbit",
+  "changes": [
+    "Preserved the approved transition composition.",
+    "The four preview memories remain visible at the seam.",
+    "Once the real Looking Back scene enters the viewport, the four previews fade, lift slightly and disappear.",
+    "Scrolling back upward restores the four preview memories.",
+    "No additional scroll instruction or UI element was added."
+  ]
+}

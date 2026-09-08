@@ -1,0 +1,17 @@
+{
+  "version": "RC15.58 GENERATION BILINGUAL",
+  "baseline": "RC15.57 BILINGUAL POLISH",
+  "changes": [
+    "Added Korean support under the generation/mentor message.",
+    "Added one consolidated Korean explanation below the three English statements."
+  ],
+  "validation": {
+    "mentor_english_preserved": true,
+    "mentor_korean_added": true,
+    "three_core_english_lines_preserved": true,
+    "core_korean_added": true,
+    "journey_preserved": true,
+    "ten_years_preserved": true,
+    "final_slogan_preserved": true
+  }
+}

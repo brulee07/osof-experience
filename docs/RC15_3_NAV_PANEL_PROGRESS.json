@@ -1,0 +1,12 @@
+{
+  "version": "RC15.3 Navigation Panel + Progress",
+  "changes": [
+    "Added a persistent left-side Epilogue information panel",
+    "Left panel shows current memory number, dynamic title and description",
+    "Added a small usage-guide card",
+    "Bottom navigation now shows all 18 numbered milestones",
+    "Current milestone uses cyan number and glowing dot",
+    "Bottom progress and left panel synchronize with scroll and photo click"
+  ],
+  "js_syntax_ok": true
+}

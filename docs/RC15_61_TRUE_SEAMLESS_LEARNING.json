@@ -1,0 +1,24 @@
+{
+  "version": "RC15.61 TRUE SEAMLESS LEARNING",
+  "baseline": "RC15.60",
+  "root_cause": "Previous CSS targeted .scene-transition, but the real boundary is .scene01__transition followed by #learning.scene02. scene02.css also contains a 1px top border.",
+  "implementation": [
+    "Targeted the actual .scene01__transition element.",
+    "Explicitly removed #learning.scene02 border-top.",
+    "Moved #learning.scene02 upward 210px behind the transition.",
+    "Added a 310px navy fade extending from the previous scene.",
+    "Added a 360px navy-to-transparent fade directly over the top of the classroom image.",
+    "Reduced transition tail height so the photo emerges earlier."
+  ],
+  "validation": {
+    "actual_transition_class_present": true,
+    "actual_learning_section_present": true,
+    "original_scene02_border_rule_identified": true,
+    "final_override_removes_border": true,
+    "actual_overlap_added": true,
+    "photo_top_gradient_added": true,
+    "journey_auto_preserved": true,
+    "ten_years_preserved": true,
+    "final_slogan_preserved": true
+  }
+}
