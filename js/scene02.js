@@ -16,7 +16,11 @@
       image.src = button.dataset.image;
       image.alt = button.dataset.title;
       year.textContent = button.dataset.year;
-      title.textContent = button.dataset.title;
+      if (button.dataset.titleHtml) {
+        title.innerHTML = button.dataset.titleHtml;
+      } else {
+        title.textContent = button.dataset.title;
+      }
       meaning.textContent = button.dataset.meaning;
       image.classList.remove('changing');
     }, 160);
