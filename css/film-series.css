@@ -1,0 +1,331 @@
+/* ============================================================
+   OSOF 12 YEARS FILM SERIES — 00. PROLOGUE
+   Sits after #generations, sharing the navy family / cyan accent.
+   ============================================================ */
+
+.film-series{
+  position:relative;
+  padding:clamp(110px,12vw,190px) clamp(28px,6vw,110px) clamp(120px,13vw,210px);
+  background:
+    radial-gradient(circle at 26% 30%,rgba(34,211,238,.045),transparent 30%),
+    linear-gradient(180deg,#06192b 0%,#06192b 10%,#071a2b 26%,#06131f 58%,#06101c 100%);
+  color:#f7fbff;
+  overflow:hidden;
+}
+.film-series::before{
+  content:"";
+  position:absolute;inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,23,39,0) 0%,rgba(7,23,39,.04) 24%,rgba(7,23,39,.10) 100%);
+}
+.film-series__shell{
+  position:relative;z-index:1;
+  max-width:1500px;margin:0 auto;
+}
+
+/* ---------- header ---------- */
+.film-series__head{max-width:1080px;margin-bottom:clamp(48px,5.6vw,86px)}
+.film-series__kicker{
+  margin:0 0 18px;
+  color:#28d9f5;
+  font-size:12px;font-weight:700;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+}
+.film-series__title{
+  margin:0;
+  font-size:clamp(40px,5.4vw,92px);
+  line-height:1.05;
+  letter-spacing:-.05em;
+  font-weight:750;
+  color:#f7fbff;
+  word-break:keep-all;
+}
+.film-series__lead{
+  max-width:840px;
+  margin:clamp(28px,2.6vw,40px) 0 0;
+  color:#a9c0db;
+  font-size:clamp(16px,1.25vw,20px);
+  line-height:1.8;
+  letter-spacing:-.01em;
+  word-break:keep-all;
+}
+
+/* ---------- layout ---------- */
+.film-series__layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.58fr) minmax(320px,.82fr);
+  gap:clamp(22px,2.4vw,36px);
+  align-items:start;
+}
+
+/* ---------- player stage ---------- */
+.film-series__stage{
+  position:relative;
+  padding:clamp(10px,1.1vw,16px);
+  border:1px solid rgba(132,167,204,.22);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(14,42,72,.62),rgba(5,18,31,.72));
+  box-shadow:0 30px 70px rgba(2,8,18,.42);
+}
+.film-series__player{
+  position:relative;
+  aspect-ratio:16 / 9;
+  border-radius:14px;
+  overflow:hidden;
+  background:#030a14;
+}
+.film-series__player iframe{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  border:0;display:block;
+}
+.film-series__stage.is-upcoming .film-series__player iframe{
+  visibility:hidden;
+}
+
+/* Coming-soon placeholder (shown only for episodes without a YouTube ID) */
+.film-series__placeholder{
+  position:absolute;inset:0;z-index:2;
+  display:none;
+  place-items:center;
+  padding:24px;
+  text-align:center;
+  border-radius:14px;
+  background:
+    radial-gradient(circle at 50% 38%,rgba(40,217,245,.10),transparent 48%),
+    linear-gradient(160deg,#0a1d33,#050f1c);
+}
+.film-series__stage.is-upcoming .film-series__placeholder{display:grid}
+.film-series__placeholder-inner{display:flex;flex-direction:column;align-items:center;gap:6px}
+.film-series__placeholder-tag{
+  color:#28d9f5;
+  font-size:10px;font-weight:700;letter-spacing:.28em;
+}
+.film-series__placeholder-no{
+  font:800 clamp(64px,8.6vw,140px)/1 Inter,ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:-.05em;
+  color:rgba(40,217,245,.24);
+}
+.film-series__placeholder-title{
+  margin:4px 0 0;
+  max-width:640px;
+  color:#d9eaf9;
+  font-size:clamp(17px,1.6vw,24px);
+  font-weight:700;
+  line-height:1.4;
+  letter-spacing:-.02em;
+  word-break:keep-all;
+}
+.film-series__placeholder-date{
+  margin:6px 0 0;
+  color:#7fa1c4;
+  font-size:13px;
+  letter-spacing:.02em;
+}
+
+/* ---------- now playing info ---------- */
+.film-series__now{
+  margin-top:18px;
+  padding:clamp(22px,2.2vw,34px);
+  border:1px solid rgba(132,167,204,.18);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(14,42,72,.46),rgba(5,18,31,.62));
+}
+.film-series__now-top{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+}
+.film-series__now-no{
+  font:700 13px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:#28d9f5;
+  letter-spacing:.12em;
+}
+.film-series__now-state{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 11px;
+  border:1px solid rgba(40,217,245,.28);
+  border-radius:999px;
+  color:#75dff0;
+  font-size:11px;font-weight:700;letter-spacing:.08em;
+}
+.film-series__now-state.is-live::before{
+  content:"";
+  width:6px;height:6px;border-radius:50%;
+  background:#28d9f5;
+  box-shadow:0 0 10px rgba(40,217,245,.9);
+}
+.film-series__now-state.is-upcoming{
+  border-color:rgba(132,167,204,.26);
+  color:#8aa5bf;
+}
+.film-series__now-meta{
+  margin-left:auto;
+  color:#7fa1c4;
+  font-size:13px;
+  letter-spacing:.02em;
+}
+.film-series__now-title{
+  margin:18px 0 0;
+  font-size:clamp(24px,2.4vw,36px);
+  line-height:1.22;
+  letter-spacing:-.035em;
+  font-weight:700;
+  color:#f7fbff;
+  word-break:keep-all;
+}
+.film-series__now-desc{
+  max-width:840px;
+  margin:14px 0 0;
+  color:#a8bdd3;
+  font-size:15px;
+  line-height:1.82;
+  word-break:keep-all;
+}
+.film-series__now-actions{
+  display:flex;flex-wrap:wrap;align-items:center;
+  gap:14px 22px;
+  margin-top:24px;
+}
+.film-series__watch{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:12px 18px;
+  border:1px solid rgba(40,217,245,.34);
+  border-radius:999px;
+  color:#e8fbff;
+  background:rgba(20,62,99,.36);
+  text-decoration:none;
+  font-size:13px;font-weight:700;letter-spacing:.02em;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.film-series__watch:hover{
+  background:rgba(34,211,238,.16);
+  border-color:rgba(40,217,245,.6);
+  transform:translateY(-1px);
+}
+.film-series__watch[hidden]{display:none}
+.film-series__channel{
+  color:#7fa1c4;
+  font-size:13px;
+  text-decoration:none;
+  border-bottom:1px solid rgba(127,161,196,.3);
+  padding-bottom:2px;
+  transition:color .2s ease,border-color .2s ease;
+}
+.film-series__channel:hover{color:#31d8f3;border-color:#31d8f3}
+
+/* ---------- episode list ---------- */
+.film-series__sidebar{
+  border:1px solid rgba(132,167,204,.22);
+  border-radius:22px;
+  background:rgba(5,17,30,.42);
+  overflow:hidden;
+}
+.film-series__list-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 22px;
+  border-bottom:1px solid rgba(132,167,204,.16);
+  color:#28d9f5;
+  font-size:11px;font-weight:700;letter-spacing:.22em;
+}
+.film-series__list-head span:last-child{color:#56799e;letter-spacing:.12em}
+.film-series__list{
+  list-style:none;margin:0;padding:0;
+  max-height:min(74vh,820px);
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(40,217,245,.38) transparent;
+}
+.film-series__item{border-bottom:1px solid rgba(132,167,204,.12)}
+.film-series__item:last-child{border-bottom:0}
+.film-series__ep{
+  position:relative;
+  display:grid;
+  grid-template-columns:38px 1fr;
+  gap:12px;
+  align-items:start;
+  width:100%;
+  padding:14px 20px 14px 22px;
+  border:0;
+  background:transparent;
+  color:#7f9fc0;
+  text-align:left;
+  cursor:pointer;
+  transition:background .22s ease,color .22s ease;
+}
+.film-series__ep:hover{background:rgba(20,62,99,.22);color:#d9eaf9}
+.film-series__ep-no{
+  padding-top:2px;
+  font:700 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:#28d9f5;
+  letter-spacing:.08em;
+}
+.film-series__ep-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.film-series__ep-title{
+  font-size:14.5px;
+  font-weight:650;
+  line-height:1.42;
+  letter-spacing:-.01em;
+  color:inherit;
+  word-break:keep-all;
+}
+.film-series__ep-meta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  color:#5e7f9f;
+  font-size:11.5px;
+  letter-spacing:.01em;
+}
+.film-series__ep-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 8px;
+  border:1px solid rgba(40,217,245,.26);
+  border-radius:999px;
+  color:#75dff0;
+  font-size:10px;font-weight:700;letter-spacing:.08em;
+}
+.film-series__ep-badge::before{
+  content:"";
+  width:5px;height:5px;border-radius:50%;
+  background:currentColor;
+}
+.film-series__item.is-upcoming .film-series__ep-title{color:#8fa9c3}
+.film-series__item.is-upcoming .film-series__ep-badge{
+  border-color:rgba(132,167,204,.2);
+  color:#6f8ca9;
+}
+.film-series__item.is-upcoming .film-series__ep-badge::before{display:none}
+.film-series__item.is-active .film-series__ep{
+  background:rgba(20,62,99,.36);
+  color:#fff;
+  box-shadow:inset 3px 0 0 #28d9f5;
+}
+.film-series__item.is-upcoming.is-active .film-series__ep{
+  box-shadow:inset 3px 0 0 rgba(132,167,204,.5);
+}
+
+/* ---------- reveal-on-scroll (only armed once JS is ready) ---------- */
+.film-series.is-ready .film-series__reveal{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .75s var(--osof-ease,cubic-bezier(.22,1,.36,1)),transform .75s var(--osof-ease,cubic-bezier(.22,1,.36,1));
+}
+.film-series.is-ready .film-series__reveal.is-visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .film-series.is-ready .film-series__reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .film-series__layout{grid-template-columns:1fr}
+  .film-series__list{max-height:none}
+  .film-series__now-meta{margin-left:0}
+}
+@media(max-width:700px){
+  .film-series{padding:clamp(96px,22vw,130px) 20px clamp(100px,24vw,140px)}
+  .film-series__title{font-size:clamp(34px,9.4vw,48px);line-height:1.1}
+  .film-series__title br{display:none}
+  .film-series__stage{padding:8px;border-radius:18px}
+  .film-series__player,.film-series__placeholder{border-radius:12px}
+  .film-series__now{padding:22px 20px;border-radius:18px}
+  .film-series__sidebar{border-radius:18px}
+  .film-series__ep{padding:14px 16px 14px 18px;grid-template-columns:30px 1fr;gap:10px}
+}

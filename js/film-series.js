@@ -1,0 +1,256 @@
+/* ============================================================
+   OSOF 12 YEARS FILM SERIES — episode data & player controller
+   To publish a scheduled episode, put its YouTube video ID in
+   `videoId` below (e.g. 'xxxxxxxxxxx'). The episode list, badge,
+   placeholder and main player switch automatically.
+   ============================================================ */
+(() => {
+  const EPISODES = [
+    {
+      no: '00',
+      title: '[OSOF 12년] 00. PROLOGUE — 숫자 뒤에 사람이 있었다',
+      shortTitle: 'PROLOGUE — 숫자 뒤에 사람이 있었다',
+      description: '2015년부터 2026년까지 12년. 졸업생 97명, 프로젝트 143개, 수상 39건. 그 숫자 뒤에 있던 사람과 성장의 기록입니다.',
+      duration: '1:23',
+      cards: 5,
+      releaseLabel: '12/16 19:00',
+      releaseAt: '2026-12-16T19:00:00+09:00',
+      videoId: 'IATro4rM228'
+    },
+    {
+      no: '01',
+      title: '[OSOF 12년] 01. 아무것도 없었지만, 만들기 시작했다 (2015)',
+      shortTitle: '아무것도 없었지만, 만들기 시작했다 (2015)',
+      description: '2015년 3월 2일, 광덕고등학교의 한 빈 교실에서 소프트웨어에 관심 있는 학생들이 모였습니다. 배울 교재도, 로봇도, 정해진 목표도 없었지만 궁금하면 공부하고, 배우면 만들어 보고, 만들었으면 설명했습니다.',
+      duration: '2:25',
+      cards: 8,
+      releaseLabel: '12/17 19:00',
+      releaseAt: '2026-12-17T19:00:00+09:00',
+      videoId: ''
+    },
+    {
+      no: '02',
+      title: '[OSOF 12년] 02. 우리가 만든 앱을 학교가 샀다 (2016)',
+      shortTitle: '우리가 만든 앱을 학교가 샀다 (2016)',
+      description: '2016년, 오소프 학생들은 교사의 출결과 관찰 기록 업무를 돕기 위해 StudentsCare를 만들었습니다. 그해 광덕고등학교가 이 프로그램을 구입하면서 프로젝트 반대편에 실제 사용자가 생겼습니다.',
+      duration: '2:12',
+      cards: 7,
+      releaseLabel: '12/18 19:00',
+      releaseAt: '2026-12-18T19:00:00+09:00',
+      videoId: ''
+    },
+    {
+      no: '03',
+      title: '[OSOF 12년] 03. 기술은 누구를 위해 만드는가 (2017)',
+      shortTitle: '기술은 누구를 위해 만드는가 (2017)',
+      description: '2017년, 오소프 학생들은 역사적 문제와 소프트웨어를 연결해 ‘소녀의 꿈’을 만들었습니다. 기술을 먼저 고른 것이 아니라 문제를 먼저 바라본 뒤 자신들이 사용할 수 있는 기술을 선택했습니다.',
+      duration: '2:26',
+      cards: 8,
+      releaseLabel: '12/19 19:00',
+      releaseAt: '2026-12-19T19:00:00+09:00',
+      videoId: ''
+    },
+    {
+      no: '04',
+      title: '[OSOF 12년] 04. 일곱 번째 도전 — FTC 2016–2022',
+      shortTitle: '일곱 번째 도전 — FTC 2016–2022',
+      description: '2016년부터 오소프 학생들은 FTC(FIRST Tech Challenge)에 도전했습니다. 해마다 학생이 바뀌었고, 바뀐 학생이 앞선 실패와 판단 위에서 다시 시작했습니다.',
+      duration: '2:14',
+      cards: 8,
+      releaseLabel: '12/20 19:00',
+      releaseAt: '2026-12-20T19:00:00+09:00',
+      videoId: ''
+    },
+    {
+      no: '05',
+      title: '[OSOF 12년] 05. 졸업생은 떠나지 않았다 (2019–2026)',
+      shortTitle: '졸업생은 떠나지 않았다 (2019–2026)',
+      description: '2019년, 오소프 1기 졸업생이 학교로 돌아와 후배들과 ‘선배와 함께하는 SW 교실’을 열었습니다. 졸업생이 남긴 것은 완성된 로봇도, 정답도 아니었습니다.',
+      duration: '2:12',
+      cards: 7,
+      releaseLabel: '12/21 19:00',
+      releaseAt: '2026-12-21T19:00:00+09:00',
+      videoId: ''
+    },
+    {
+      no: '06',
+      title: '[OSOF 12년] 06. 한 프로젝트, 여러 세대 — AutoTrash 2019–2026',
+      shortTitle: '한 프로젝트, 여러 세대 — AutoTrash 2019–2026',
+      description: '2019년 AutoTrash는 사람이 탈 수 있는 고카트 형태의 운반 장치에서 시작했습니다. 차는 바뀌었고 학생도 바뀌었지만, 프로젝트는 끝나지 않았습니다.',
+      duration: '2:20',
+      cards: 8,
+      releaseLabel: '12/22 19:00',
+      releaseAt: '2026-12-22T19:00:00+09:00',
+      videoId: ''
+    },
+    {
+      no: '07',
+      title: '[OSOF 12년] 07. 작은 방에서 세계로 (2016–2026)',
+      shortTitle: '작은 방에서 세계로 (2016–2026)',
+      description: '2015년 오소프의 첫 무대는 빌린 교실과 복도였습니다. 세계는 처음부터 목적지가 아니었습니다. 더 높은 수준의 로봇과 다른 팀을 만나 다음 질문을 찾는 자리에 가까웠습니다.',
+      duration: '2:00',
+      cards: 7,
+      releaseLabel: '12/23 19:00',
+      releaseAt: '2026-12-23T19:00:00+09:00',
+      videoId: ''
+    },
+    {
+      no: '08',
+      title: '[OSOF 12년] 08. 토요일에 학교로 오는 이유 (2016–2026)',
+      shortTitle: '토요일에 학교로 오는 이유 (2016–2026)',
+      description: '2016년 11월 20일, 오소프 학생들은 지역 초등학생을 모아 ‘모두가 즐거운 SW 교실’을 열었습니다. 배우던 학생은 가르치는 학생으로 역할을 바꿨습니다.',
+      duration: '1:36',
+      cards: 6,
+      releaseLabel: '12/24 19:00',
+      releaseAt: '2026-12-24T19:00:00+09:00',
+      videoId: ''
+    },
+    {
+      no: '09',
+      title: '[OSOF 12년] 09. 프로젝트가 계약서가 되다 (2026)',
+      shortTitle: '프로젝트가 계약서가 되다 (2026)',
+      description: '2026년, 오소프 학생들이 만든 결과물이 실제 제품 납품 계약으로 이어졌습니다. 자율주행 제품 AutoTrash 4.0과 테니스 로봇 KALI가 계약됐습니다.',
+      duration: '2:18',
+      cards: 8,
+      releaseLabel: '12/25 19:00',
+      releaseAt: '2026-12-25T19:00:00+09:00',
+      videoId: ''
+    },
+    {
+      no: '10',
+      title: '[OSOF 12년] 10. 우리가 만든 것은 로봇이 아니었다 (2015–2026)',
+      shortTitle: '우리가 만든 것은 로봇이 아니었다 (2015–2026)',
+      description: '12년 동안 143개의 프로젝트가 만들어졌고, 2026년까지 졸업생은 97명, 수상 기록은 39건입니다. 0기에서 12기까지 사람은 계속 바뀌었지만 행동은 이어졌습니다.',
+      duration: '3:09',
+      cards: 8,
+      releaseLabel: '12/26 19:00',
+      releaseAt: '2026-12-26T19:00:00+09:00',
+      videoId: ''
+    },
+    {
+      no: '11',
+      title: '[OSOF 12년] 11. EPILOGUE — WE TRY AGAIN',
+      shortTitle: 'EPILOGUE — WE TRY AGAIN',
+      description: '믿음은 결과를 알고 하는 일이 아니라, 아직 결과가 없을 때 먼저 기회를 주는 것입니다. 그래서 오소프의 마지막 문장은 WE SUCCEEDED가 아니라 WE TRY AGAIN입니다.',
+      duration: '2:35',
+      cards: 8,
+      releaseLabel: '12/27 19:00',
+      releaseAt: '2026-12-27T19:00:00+09:00',
+      videoId: ''
+    }
+  ];
+
+  const section = document.getElementById('film-series');
+  if (!section) return;
+
+  const stage = section.querySelector('[data-film-stage]');
+  const frame = section.querySelector('[data-film-frame]');
+  const buttons = [...section.querySelectorAll('[data-film-episode]')];
+  if (!stage || !frame || !buttons.length) return;
+
+  const els = {
+    no: section.querySelector('[data-film-no]'),
+    state: section.querySelector('[data-film-state]'),
+    meta: section.querySelector('[data-film-meta]'),
+    title: section.querySelector('[data-film-title]'),
+    desc: section.querySelector('[data-film-desc]'),
+    watch: section.querySelector('[data-film-watch]'),
+    placeholderNo: section.querySelector('[data-film-placeholder-no]'),
+    placeholderTitle: section.querySelector('[data-film-placeholder-title]'),
+    placeholderDate: section.querySelector('[data-film-placeholder-date]')
+  };
+
+  const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  const releaseText = ep => {
+    const [month, day] = ep.releaseLabel.split(' ')[0].split('/');
+    const time = ep.releaseLabel.split(' ')[1] || '';
+    const d = new Date(`${ep.releaseAt.slice(0, 10)}T12:00:00Z`);
+    const weekday = Number.isNaN(d.getTime()) ? '' : ` (${WEEKDAYS[d.getUTCDay()]})`;
+    return `${Number(month)}월 ${Number(day)}일${weekday} ${time}`;
+  };
+
+  let current = 0;
+
+  function syncList(activeIndex) {
+    buttons.forEach(btn => {
+      const i = Number(btn.dataset.filmEpisode);
+      const ep = EPISODES[i];
+      const item = btn.closest('.film-series__item');
+      if (!ep || !item) return;
+      const live = Boolean(ep.videoId);
+      item.classList.toggle('is-live', live);
+      item.classList.toggle('is-upcoming', !live);
+      item.classList.toggle('is-active', i === activeIndex);
+      btn.setAttribute('aria-pressed', i === activeIndex ? 'true' : 'false');
+      const badge = btn.querySelector('.film-series__ep-badge');
+      if (badge) badge.textContent = live ? '공개 중' : '예정';
+      const time = btn.querySelector('.film-series__ep-time');
+      if (time) time.textContent = live ? `${ep.duration} · 카드 ${ep.cards}장` : ep.releaseLabel;
+    });
+  }
+
+  function render(index) {
+    const ep = EPISODES[index];
+    if (!ep) return;
+    current = index;
+    const live = Boolean(ep.videoId);
+
+    syncList(index);
+
+    els.no.textContent = ep.no;
+    els.title.textContent = ep.title;
+    els.desc.textContent = ep.description;
+
+    if (live) {
+      stage.classList.remove('is-upcoming');
+      els.state.textContent = '공개 중';
+      els.state.classList.remove('is-upcoming');
+      els.meta.textContent = `${ep.duration} · 카드 ${ep.cards}장`;
+      els.watch.hidden = false;
+      els.watch.href = `https://www.youtube.com/watch?v=${ep.videoId}`;
+      if (frame.dataset.videoId !== ep.videoId) {
+        frame.src = `https://www.youtube.com/embed/${ep.videoId}`;
+        frame.dataset.videoId = ep.videoId;
+      }
+      frame.title = ep.title;
+      section.dataset.currentEpisode = ep.no;
+    } else {
+      stage.classList.add('is-upcoming');
+      els.state.textContent = '예정';
+      els.state.classList.add('is-upcoming');
+      els.meta.textContent = `${ep.duration} · 카드 ${ep.cards}장 · ${ep.releaseLabel} 공개`;
+      els.watch.hidden = true;
+      els.placeholderNo.textContent = ep.no;
+      els.placeholderTitle.textContent = ep.shortTitle;
+      els.placeholderDate.textContent = `${releaseText(ep)} 공개 예정`;
+      section.dataset.currentEpisode = ep.no;
+    }
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const index = Number(btn.dataset.filmEpisode);
+      if (Number.isInteger(index) && EPISODES[index]) render(index);
+    });
+  });
+
+  render(current);
+
+  /* Scroll reveal — armed only when JS is running, never leaves content hidden without JS */
+  const reveals = [...section.querySelectorAll('.film-series__reveal')];
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduceMotion) {
+    reveals.forEach(el => el.classList.add('is-visible'));
+  } else {
+    section.classList.add('is-ready');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .08, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(el => io.observe(el));
+  }
+})();
