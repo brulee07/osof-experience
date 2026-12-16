@@ -160,6 +160,16 @@
     placeholderDate: section.querySelector('[data-film-placeholder-date]')
   };
 
+  /* Small viewing tip in the now-playing info panel */
+  const nowPanel = section.querySelector('.film-series__now');
+  let hint = section.querySelector('.film-series__now-hint');
+  if (nowPanel && !hint) {
+    hint = document.createElement('p');
+    hint.className = 'film-series__now-hint';
+    hint.textContent = '전체 화면(⛶) 또는 ‘유튜브에서 보기’로도 감상할 수 있어요';
+    nowPanel.appendChild(hint);
+  }
+
   const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
   const releaseText = ep => {
     const [month, day] = ep.releaseLabel.split(' ')[0].split('/');
@@ -209,10 +219,11 @@
       els.watch.hidden = false;
       els.watch.href = `https://www.youtube.com/watch?v=${ep.videoId}`;
       if (frame.dataset.videoId !== ep.videoId) {
-        frame.src = `https://www.youtube.com/embed/${ep.videoId}`;
+        frame.src = `https://www.youtube.com/embed/${ep.videoId}?rel=0&playsinline=1`;
         frame.dataset.videoId = ep.videoId;
       }
       frame.title = ep.title;
+      if (hint) hint.hidden = false;
       section.dataset.currentEpisode = ep.no;
     } else {
       stage.classList.add('is-upcoming');
@@ -220,6 +231,7 @@
       els.state.classList.add('is-upcoming');
       els.meta.textContent = `${ep.duration} · 카드 ${ep.cards}장 · ${ep.releaseLabel} 공개`;
       els.watch.hidden = true;
+      if (hint) hint.hidden = true;
       els.placeholderNo.textContent = ep.no;
       els.placeholderTitle.textContent = ep.shortTitle;
       els.placeholderDate.textContent = `${releaseText(ep)} 공개 예정`;

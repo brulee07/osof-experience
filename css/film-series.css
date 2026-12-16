@@ -54,9 +54,14 @@
 /* ---------- layout ---------- */
 .film-series__layout{
   display:grid;
-  grid-template-columns:minmax(0,1.58fr) minmax(320px,.82fr);
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   gap:clamp(22px,2.4vw,36px);
   align-items:start;
+  max-width:1080px;
+}
+.film-series__main{
+  width:100%;
+  max-width:500px;
 }
 
 /* ---------- player stage ---------- */
@@ -70,7 +75,10 @@
 }
 .film-series__player{
   position:relative;
-  aspect-ratio:16 / 9;
+  width:100%;
+  max-width:min(100%,460px);
+  margin:0 auto;
+  aspect-ratio:4 / 5;
   border-radius:14px;
   overflow:hidden;
   background:#030a14;
@@ -212,9 +220,21 @@
   transition:color .2s ease,border-color .2s ease;
 }
 .film-series__channel:hover{color:#31d8f3;border-color:#31d8f3}
+.film-series__now-hint{
+  margin:14px 0 0;
+  color:#6b88a8;
+  font-size:12px;
+  line-height:1.6;
+  letter-spacing:.01em;
+  word-break:keep-all;
+}
+.film-series__now-hint[hidden]{display:none}
 
 /* ---------- episode list ---------- */
 .film-series__sidebar{
+  width:100%;
+  max-width:500px;
+  margin-left:auto;
   border:1px solid rgba(132,167,204,.22);
   border-radius:22px;
   background:rgba(5,17,30,.42);
@@ -316,6 +336,7 @@
 /* ---------- responsive ---------- */
 @media(max-width:1080px){
   .film-series__layout{grid-template-columns:1fr}
+  .film-series__main,.film-series__sidebar{max-width:500px;margin-inline:auto}
   .film-series__list{max-height:none}
   .film-series__now-meta{margin-left:0}
 }
