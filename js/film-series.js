@@ -15,7 +15,7 @@
       cards: 5,
       releaseLabel: '12/16 19:00',
       releaseAt: '2026-12-16T19:00:00+09:00',
-      videoId: 'IATro4rM228'
+      videoId: 'FOL5noUks-8'
     },
     {
       no: '01',
