@@ -37,7 +37,7 @@
       cards: 7,
       releaseLabel: '12/18 19:00',
       releaseAt: '2026-12-18T19:00:00+09:00',
-      videoId: ''
+      videoId: 'JEitnOEkPFg'
     },
     {
       no: '03',
