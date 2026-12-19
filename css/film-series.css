@@ -132,6 +132,58 @@
   letter-spacing:.02em;
 }
 
+/* ---------- Korean / English version switch ---------- */
+.film-series__lang{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+}
+.film-series__lang-tab{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;
+  padding:11px 12px;
+  border:1px solid rgba(132,167,204,.26);
+  border-radius:14px;
+  background:linear-gradient(145deg,rgba(14,42,72,.46),rgba(5,18,31,.62));
+  color:#8aa5bf;
+  font-family:inherit;
+  font-size:13.5px;font-weight:700;letter-spacing:.01em;line-height:1.2;
+  cursor:pointer;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.film-series__lang-tab:hover:not(:disabled){
+  color:#e8fbff;
+  border-color:rgba(40,217,245,.5);
+}
+.film-series__lang-tab.is-active{
+  color:#06131f;
+  border-color:#28d9f5;
+  background:linear-gradient(145deg,#6eeafc,#28d9f5);
+  box-shadow:0 8px 24px rgba(40,217,245,.24);
+}
+.film-series__lang-tab[data-film-lang="en"].is-active{
+  border-color:#fbbf24;
+  background:linear-gradient(145deg,#ffe08a,#fbbf24);
+  box-shadow:0 8px 24px rgba(251,191,36,.22);
+}
+.film-series__lang-tab:disabled{
+  cursor:default;
+  color:#55728f;
+  border-color:rgba(132,167,204,.16);
+  background:rgba(5,17,30,.32);
+}
+.film-series__lang-tab:focus-visible{outline:2px solid #28d9f5;outline-offset:2px}
+.film-series__lang-flag{font-size:15px;line-height:1}
+.film-series__lang-note{
+  padding:2px 6px;
+  border:1px solid currentColor;
+  border-radius:999px;
+  font-size:10px;font-weight:700;letter-spacing:.06em;
+  opacity:.8;
+}
+.film-series__lang-note:empty{display:none}
+
 /* ---------- now playing info ---------- */
 .film-series__now{
   margin-top:18px;
@@ -229,6 +281,20 @@
   word-break:keep-all;
 }
 .film-series__now-hint[hidden]{display:none}
+.film-series__now-lang{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;
+  border:1px solid rgba(132,167,204,.32);
+  border-radius:999px;
+  background:rgba(132,167,204,.12);
+  color:#d9eaf9;
+  font-size:11px;font-weight:700;letter-spacing:.06em;
+}
+.film-series.is-lang-en .film-series__now-lang{
+  border-color:rgba(251,191,36,.42);
+  background:rgba(251,191,36,.10);
+  color:#ffe08a;
+}
 
 /* ---------- episode list ---------- */
 .film-series__sidebar{
@@ -313,6 +379,28 @@
   color:#6f8ca9;
 }
 .film-series__item.is-upcoming .film-series__ep-badge::before{display:none}
+.film-series__ep-langs{display:inline-flex;align-items:center;gap:6px}
+.film-series__ep-lang{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 8px;
+  border:1px solid rgba(40,217,245,.32);
+  border-radius:999px;
+  background:rgba(20,62,99,.30);
+  color:#9fe9f7;
+  font-size:10px;font-weight:700;letter-spacing:.02em;line-height:1.4;
+}
+.film-series__ep-lang.is-en.is-on{
+  border-color:rgba(251,191,36,.40);
+  background:rgba(120,83,15,.22);
+  color:#ffe08a;
+}
+.film-series__ep-lang.is-off{
+  border-color:rgba(132,167,204,.18);
+  background:transparent;
+  color:#5f7d9b;
+  opacity:.82;
+}
+.film-series__ep-lang-flag{font-size:11px;line-height:1}
 .film-series__item.is-active .film-series__ep{
   background:rgba(20,62,99,.36);
   color:#fff;
@@ -349,4 +437,5 @@
   .film-series__now{padding:22px 20px;border-radius:18px}
   .film-series__sidebar{border-radius:18px}
   .film-series__ep{padding:14px 16px 14px 18px;grid-template-columns:30px 1fr;gap:10px}
+  .film-series__lang-tab{min-height:44px;padding:10px 8px;font-size:12.5px;gap:6px}
 }

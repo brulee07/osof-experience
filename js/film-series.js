@@ -1,8 +1,12 @@
 /* ============================================================
    OSOF 12 YEARS FILM SERIES — episode data & player controller
    To publish a scheduled episode, put its YouTube video ID in
-   `videoId` below (e.g. 'xxxxxxxxxxx'). The episode list, badge,
-   placeholder and main player switch automatically.
+   `videoId` (Korean narration) and/or `videoIdEn` (English
+   narration) below (e.g. 'xxxxxxxxxxx'). The episode list,
+   language badges, placeholder and main player switch
+   automatically. Episodes with an empty `videoId` are shown as
+   upcoming; when `videoIdEn` is filled the English Version tab
+   and card badge light up and play that video.
    ============================================================ */
 (() => {
   const EPISODES = [
@@ -15,7 +19,8 @@
       cards: 5,
       releaseLabel: '12/16 19:00',
       releaseAt: '2026-12-16T19:00:00+09:00',
-      videoId: 'FOL5noUks-8'
+      videoId: 'FOL5noUks-8',
+      videoIdEn: 'lX4wjeXOqkI'
     },
     {
       no: '01',
@@ -26,7 +31,8 @@
       cards: 8,
       releaseLabel: '12/17 19:00',
       releaseAt: '2026-12-17T19:00:00+09:00',
-      videoId: 'xavXuAqAFPA'
+      videoId: 'xavXuAqAFPA',
+      videoIdEn: 'J7kyhoyDeQc'
     },
     {
       no: '02',
@@ -37,7 +43,8 @@
       cards: 7,
       releaseLabel: '12/18 19:00',
       releaseAt: '2026-12-18T19:00:00+09:00',
-      videoId: 'JEitnOEkPFg'
+      videoId: 'JEitnOEkPFg',
+      videoIdEn: 'aOoOUk-p3oo'
     },
     {
       no: '03',
@@ -48,7 +55,8 @@
       cards: 8,
       releaseLabel: '12/19 19:00',
       releaseAt: '2026-12-19T19:00:00+09:00',
-      videoId: 'EO43ymZIirs'
+      videoId: 'EO43ymZIirs',
+      videoIdEn: 'ZvKiwavwdAQ'
     },
     {
       no: '04',
@@ -59,7 +67,8 @@
       cards: 8,
       releaseLabel: '12/20 19:00',
       releaseAt: '2026-12-20T19:00:00+09:00',
-      videoId: ''
+      videoId: '',
+      videoIdEn: ''
     },
     {
       no: '05',
@@ -70,7 +79,8 @@
       cards: 7,
       releaseLabel: '12/21 19:00',
       releaseAt: '2026-12-21T19:00:00+09:00',
-      videoId: ''
+      videoId: '',
+      videoIdEn: ''
     },
     {
       no: '06',
@@ -81,7 +91,8 @@
       cards: 8,
       releaseLabel: '12/22 19:00',
       releaseAt: '2026-12-22T19:00:00+09:00',
-      videoId: ''
+      videoId: '',
+      videoIdEn: ''
     },
     {
       no: '07',
@@ -92,7 +103,8 @@
       cards: 7,
       releaseLabel: '12/23 19:00',
       releaseAt: '2026-12-23T19:00:00+09:00',
-      videoId: ''
+      videoId: '',
+      videoIdEn: ''
     },
     {
       no: '08',
@@ -103,7 +115,8 @@
       cards: 6,
       releaseLabel: '12/24 19:00',
       releaseAt: '2026-12-24T19:00:00+09:00',
-      videoId: ''
+      videoId: '',
+      videoIdEn: ''
     },
     {
       no: '09',
@@ -114,7 +127,8 @@
       cards: 8,
       releaseLabel: '12/25 19:00',
       releaseAt: '2026-12-25T19:00:00+09:00',
-      videoId: ''
+      videoId: '',
+      videoIdEn: ''
     },
     {
       no: '10',
@@ -125,7 +139,8 @@
       cards: 8,
       releaseLabel: '12/26 19:00',
       releaseAt: '2026-12-26T19:00:00+09:00',
-      videoId: ''
+      videoId: '',
+      videoIdEn: ''
     },
     {
       no: '11',
@@ -136,7 +151,8 @@
       cards: 8,
       releaseLabel: '12/27 19:00',
       releaseAt: '2026-12-27T19:00:00+09:00',
-      videoId: ''
+      videoId: '',
+      videoIdEn: ''
     }
   ];
 
@@ -157,8 +173,15 @@
     watch: section.querySelector('[data-film-watch]'),
     placeholderNo: section.querySelector('[data-film-placeholder-no]'),
     placeholderTitle: section.querySelector('[data-film-placeholder-title]'),
-    placeholderDate: section.querySelector('[data-film-placeholder-date]')
+    placeholderDate: section.querySelector('[data-film-placeholder-date]'),
+    langTabs: [...section.querySelectorAll('[data-film-lang]')],
+    langBadge: section.querySelector('[data-film-lang-badge]')
   };
+
+  const LANG_LABEL = { ko: '🇰🇷 한국어 버전', en: '🇺🇸 English Version' };
+  const LANG_SHORT = { ko: '한국어', en: 'English' };
+  const LANG_FLAG = { ko: '🇰🇷', en: '🇺🇸' };
+  let currentLang = 'ko';
 
   /* Small viewing tip in the now-playing info panel */
   const nowPanel = section.querySelector('.film-series__now');
@@ -188,6 +211,7 @@
       const item = btn.closest('.film-series__item');
       if (!ep || !item) return;
       const live = Boolean(ep.videoId);
+      const liveEn = Boolean(ep.videoIdEn);
       item.classList.toggle('is-live', live);
       item.classList.toggle('is-upcoming', !live);
       item.classList.toggle('is-active', i === activeIndex);
@@ -196,6 +220,44 @@
       if (badge) badge.textContent = live ? '공개 중' : '예정';
       const time = btn.querySelector('.film-series__ep-time');
       if (time) time.textContent = live ? `${ep.duration} · 카드 ${ep.cards}장` : ep.releaseLabel;
+
+      /* Korean / English availability chips, side by side on every card */
+      const meta = btn.querySelector('.film-series__ep-meta');
+      if (meta) {
+        let langs = meta.querySelector('.film-series__ep-langs');
+        if (!langs) {
+          langs = document.createElement('span');
+          langs.className = 'film-series__ep-langs';
+          meta.insertBefore(langs, meta.firstChild);
+        }
+        langs.textContent = '';
+        [['ko', live], ['en', liveEn]].forEach(([lang, available]) => {
+          const chip = document.createElement('span');
+          chip.className = `film-series__ep-lang is-${lang} ${available ? 'is-on' : 'is-off'}`;
+          chip.setAttribute('aria-label', `${LANG_SHORT[lang]} 버전 ${available ? '공개 중' : '예정'}`);
+          const flag = document.createElement('span');
+          flag.className = 'film-series__ep-lang-flag';
+          flag.setAttribute('aria-hidden', 'true');
+          flag.textContent = LANG_FLAG[lang];
+          chip.appendChild(flag);
+          chip.appendChild(document.createTextNode(LANG_SHORT[lang]));
+          langs.appendChild(chip);
+        });
+      }
+    });
+  }
+
+  function syncLangTabs(ep, live, activeLang) {
+    els.langTabs.forEach(tab => {
+      const lang = tab.dataset.filmLang;
+      const has = lang === 'en' ? Boolean(ep.videoIdEn) : Boolean(ep.videoId);
+      const isActive = live && has && activeLang === lang;
+      tab.classList.toggle('is-active', isActive);
+      tab.classList.toggle('is-unavailable', !has);
+      tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      tab.disabled = !has;
+      const note = tab.querySelector('.film-series__lang-note');
+      if (note) note.textContent = has ? '' : '예정';
     });
   }
 
@@ -205,26 +267,37 @@
     current = index;
     const live = Boolean(ep.videoId);
 
+    /* Keep the chosen language when this episode has it, otherwise fall back to any version that exists. */
+    let activeLang = currentLang;
+    if (activeLang === 'en' && !ep.videoIdEn) activeLang = 'ko';
+    if (activeLang === 'ko' && !ep.videoId && ep.videoIdEn) activeLang = 'en';
+
     syncList(index);
+    syncLangTabs(ep, live, activeLang);
 
     els.no.textContent = ep.no;
     els.title.textContent = ep.title;
     els.desc.textContent = ep.description;
 
     if (live) {
+      const videoId = activeLang === 'en' ? ep.videoIdEn : ep.videoId;
       stage.classList.remove('is-upcoming');
       els.state.textContent = '공개 중';
       els.state.classList.remove('is-upcoming');
       els.meta.textContent = `${ep.duration} · 카드 ${ep.cards}장`;
       els.watch.hidden = false;
-      els.watch.href = `https://www.youtube.com/watch?v=${ep.videoId}`;
-      if (frame.dataset.videoId !== ep.videoId) {
-        frame.src = `https://www.youtube.com/embed/${ep.videoId}?rel=0&playsinline=1`;
-        frame.dataset.videoId = ep.videoId;
+      els.watch.href = `https://www.youtube.com/watch?v=${videoId}`;
+      if (frame.dataset.videoId !== videoId) {
+        frame.src = `https://www.youtube.com/embed/${videoId}?rel=0&playsinline=1`;
+        frame.dataset.videoId = videoId;
       }
-      frame.title = ep.title;
+      frame.title = `${ep.title}${activeLang === 'en' ? ' (English Version)' : ''}`;
       if (hint) hint.hidden = false;
       section.dataset.currentEpisode = ep.no;
+      section.dataset.currentLang = activeLang;
+      if (els.langBadge) els.langBadge.textContent = LANG_LABEL[activeLang];
+      section.classList.remove('is-lang-en');
+      if (activeLang === 'en') section.classList.add('is-lang-en');
     } else {
       stage.classList.add('is-upcoming');
       els.state.textContent = '예정';
@@ -236,6 +309,9 @@
       els.placeholderTitle.textContent = ep.shortTitle;
       els.placeholderDate.textContent = `${releaseText(ep)} 공개 예정`;
       section.dataset.currentEpisode = ep.no;
+      section.dataset.currentLang = activeLang;
+      if (els.langBadge) els.langBadge.textContent = '공개 예정';
+      section.classList.remove('is-lang-en');
     }
   }
 
@@ -243,6 +319,15 @@
     btn.addEventListener('click', () => {
       const index = Number(btn.dataset.filmEpisode);
       if (Number.isInteger(index) && EPISODES[index]) render(index);
+    });
+  });
+
+  els.langTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const lang = tab.dataset.filmLang;
+      if (!lang || lang === currentLang) return;
+      currentLang = lang;
+      render(current);
     });
   });
 

@@ -599,7 +599,7 @@
         <header class="film-series__head film-series__reveal">
           <p class="film-series__kicker">12 Years Film Series</p>
           <h2 class="film-series__title" id="film-series-title">OSOF 12년 —<br> 우리가 만든 것은 로봇이 아니었다</h2>
-          <p class="film-series__lead">12년의 기록을 담은 내레이션 영상 시리즈입니다. 12월 16일 00. PROLOGUE를 시작으로, 12월 27일까지 매일 저녁 7시에 한 편씩 공개됩니다.</p>
+          <p class="film-series__lead">12년의 기록을 담은 내레이션 영상 시리즈입니다. 12월 16일 00. PROLOGUE를 시작으로, 12월 27일까지 매일 저녁 7시에 한 편씩 공개됩니다. 영상은 <strong>한국어 버전</strong>과 <strong>English Version</strong> 두 가지로 제공되며, 플레이어 아래 탭에서 나란히 전환할 수 있습니다.</p>
         </header>
         <div class="film-series__layout film-series__reveal">
           <div class="film-series__main">
@@ -616,10 +616,15 @@
                 </div>
               </div>
             </div>
+            <div class="film-series__lang" role="tablist" aria-label="영상 언어 버전 선택">
+              <button class="film-series__lang-tab is-active" type="button" role="tab" aria-selected="true" data-film-lang="ko"><span class="film-series__lang-flag" aria-hidden="true">🇰🇷</span>한국어 버전</button>
+              <button class="film-series__lang-tab" type="button" role="tab" aria-selected="false" data-film-lang="en"><span class="film-series__lang-flag" aria-hidden="true">🇺🇸</span>English Version<span class="film-series__lang-note"></span></button>
+            </div>
             <div class="film-series__now" aria-live="polite">
               <div class="film-series__now-top">
                 <span class="film-series__now-no" data-film-no>00</span>
                 <span class="film-series__now-state is-live" data-film-state>공개 중</span>
+                <span class="film-series__now-lang" data-film-lang-badge>🇰🇷 한국어 버전</span>
                 <span class="film-series__now-meta" data-film-meta>1:23 · 카드 5장</span>
               </div>
               <h3 class="film-series__now-title" data-film-title>[OSOF 12년] 00. PROLOGUE — 숫자 뒤에 사람이 있었다</h3>
