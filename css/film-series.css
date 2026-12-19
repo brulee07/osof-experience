@@ -152,7 +152,7 @@
   cursor:pointer;
   transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
 }
-.film-series__lang-tab:hover:not(:disabled){
+.film-series__lang-tab:hover:not(:disabled):not(.is-active){
   color:#e8fbff;
   border-color:rgba(40,217,245,.5);
 }
