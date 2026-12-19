@@ -48,7 +48,7 @@
       cards: 8,
       releaseLabel: '12/19 19:00',
       releaseAt: '2026-12-19T19:00:00+09:00',
-      videoId: ''
+      videoId: 'EO43ymZIirs'
     },
     {
       no: '04',
