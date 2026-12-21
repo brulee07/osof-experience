@@ -219,14 +219,106 @@
   let pendingAutoplay = false;
   let lastPlayerState = -1;
   let currentVideoId = frame.dataset.videoId || '';
+  let lastEndedAt = 0;        // debounce so an ENDED seen by both the API and the bridge advances only once
+  let endedVideoId = '';      // video whose ENDED signal was already handled
+  let playedVideoId = '';     // video that actually reached a playing state
+
+  const isHttp = /^https?:$/.test(window.location.protocol);
+  const originQuery = () => (isHttp ? `&origin=${encodeURIComponent(window.location.origin)}` : '');
 
   const videoIdFor = (ep, lang) => (lang === 'en' ? ep.videoIdEn : ep.videoId) || '';
-  const embedUrl = videoId => {
-    const origin = /^https?:$/.test(window.location.protocol) ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
-    return `https://www.youtube.com/embed/${videoId}?rel=0&playsinline=1&enablejsapi=1${origin}`;
+  const embedUrl = (videoId, autoplay) => {
+    return `https://www.youtube.com/embed/${videoId}?rel=0&playsinline=1&enablejsapi=1${originQuery()}${autoplay ? '&autoplay=1' : ''}`;
   };
 
-  /* Route a video request to the IFrame API player when it is ready, or to the plain iframe fallback. */
+  /* Give the static iframe an `origin` parameter on page load so YouTube accepts
+     enablejsapi messages/commands from this page (the markup cannot hard-code it). */
+  function ensureOrigin() {
+    if (!frame || frame.dataset.originFixed === '1' || !isHttp) return;
+    frame.dataset.originFixed = '1';
+    const src = frame.getAttribute('src') || '';
+    if (!/youtube(-nocookie)?\.com\/embed\//.test(src)) return;
+    if (/[?&]origin=/.test(src)) return;
+    const sep = src.indexOf('?') >= 0 ? '&' : '?';
+    frame.setAttribute('src', `${src}${sep}origin=${encodeURIComponent(window.location.origin)}`);
+  }
+
+  /* ---------- direct postMessage bridge to the YouTube embed ----------
+     Runs even when https://www.youtube.com/iframe_api is slow or blocked, so a
+     finished video still advances to the next episode. Speaks the embed's own
+     widget postMessage protocol (listening / onReady / onStateChange / infoDelivery). */
+  const YT_ORIGIN_RE = /^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com)$/;
+  let bridgeReady = false;
+
+  function postToEmbed(payload) {
+    if (!frame || !frame.isConnected) return;
+    try {
+      const win = frame.contentWindow;
+      if (win) win.postMessage(JSON.stringify(payload), '*');
+    } catch (err) {}
+  }
+  function postListening() {
+    postToEmbed({ event: 'listening', id: 1, channel: 'widget' });
+  }
+  function postCommand(func, args) {
+    postToEmbed({ event: 'command', func, args: args || [], id: 1, channel: 'widget' });
+  }
+
+  function attachFrameHandshake(iframe) {
+    if (!iframe) return;
+    iframe.addEventListener('load', () => {
+      bridgeReady = false;
+      postListening();
+      window.setTimeout(postListening, 350);
+      window.setTimeout(postListening, 1200);
+    });
+  }
+
+  function notePlayerState(state) {
+    lastPlayerState = state;
+    if (state === 1 || state === 2 || state === 3) {
+      playedVideoId = currentVideoId;
+      endedVideoId = '';
+    }
+  }
+
+  function isFromActiveFrame(event) {
+    if (!frame) return false;
+    try { return event.source === frame.contentWindow; } catch (err) { return false; }
+  }
+
+  function onEmbedMessage(event) {
+    if (!event || !YT_ORIGIN_RE.test(event.origin || '')) return;
+    if (!isFromActiveFrame(event)) return;
+    let data = event.data;
+    if (typeof data === 'string') {
+      try { data = JSON.parse(data); } catch (err) { return; }
+    }
+    if (!data || typeof data !== 'object') return;
+    if (data.event === 'onReady') {
+      bridgeReady = true;
+      /* Let the IFrame API's own onReady handle the request while an API player is starting. */
+      if (pendingPlay && !playerRequested && !playerReady) {
+        pendingPlay = false;
+        postCommand('playVideo');
+      }
+      return;
+    }
+    if (data.event === 'onStateChange') {
+      const state = Number(data.info);
+      notePlayerState(state);
+      if (state === YT_ENDED) handlePlayerEnded('onStateChange');
+      return;
+    }
+    if (data.event === 'infoDelivery' && data.info && typeof data.info.playerState === 'number') {
+      const state = data.info.playerState;
+      notePlayerState(state);
+      if (state === YT_ENDED) handlePlayerEnded('infoDelivery');
+    }
+  }
+
+  /* Route a video request to the IFrame API player when it is ready, otherwise
+     drive the static iframe through its URL (autoplay=1) and the postMessage bridge. */
   function applyVideo(videoId, autoplay, changed) {
     if (playerReady && player) {
       if (changed) {
@@ -246,9 +338,15 @@
       pendingAutoplay = Boolean(autoplay) || (!changed && pendingAutoplay);
       return;
     }
-    /* IFrame API unavailable: the original embed keeps working on its own. */
-    if (changed) frame.src = embedUrl(videoId);
-    if (autoplay) pendingPlay = true;
+    /* IFrame API not ready yet: control the static embed directly. */
+    if (changed) {
+      frame.dataset.videoId = videoId;
+      frame.src = embedUrl(videoId, Boolean(autoplay));
+      pendingPlay = Boolean(autoplay);
+    } else if (autoplay) {
+      pendingPlay = true;
+      postCommand('playVideo');
+    }
   }
 
   /* Indexes of publicly available episodes for the chosen language (ko / en). */
@@ -388,6 +486,8 @@
       const videoChanged = currentVideoId !== videoId;
       if (videoChanged) {
         currentVideoId = videoId;
+        playedVideoId = '';
+        endedVideoId = '';
         if (frame) frame.dataset.videoId = videoId;
       }
       applyVideo(videoId, Boolean(opts.autoplay), videoChanged);
@@ -414,6 +514,8 @@
       section.classList.remove('is-lang-en');
       if (playerReady && player && typeof player.stopVideo === 'function') {
         try { player.stopVideo(); } catch (err) {}
+      } else {
+        postCommand('pauseVideo');
       }
     }
     syncLoopUI();
@@ -449,15 +551,31 @@
     });
   }
 
-  /* ---------- YouTube IFrame API: auto-advance on ENDED ---------- */
-  function handlePlayerEnded() {
+  /* ---------- auto-advance on ENDED (IFrame API + postMessage bridge) ---------- */
+  function handlePlayerEnded(source) {
     if (!loopEnabled) return;
     const list = publishedIndexes(currentLang);
     if (!list.length) return;
+    const now = Date.now();
+    if (now - lastEndedAt < 1500) return; /* the API and the bridge both report the same ENDED */
+    if (endedVideoId === currentVideoId) return; /* already advanced for this video */
+    if (source === 'infoDelivery' && playedVideoId !== currentVideoId) return; /* ignore an idle state 0 */
+    lastEndedAt = now;
+    endedVideoId = currentVideoId;
     const pos = list.indexOf(current);
     const next = pos >= 0 ? list[(pos + 1) % list.length] : list[0];
     render(next, { autoplay: true });
     scrollListTo(next);
+  }
+
+  function abandonApiPlayer(host, container, staticFrame) {
+    try { if (player && typeof player.destroy === 'function') player.destroy(); } catch (err) {}
+    player = null;
+    playerReady = false;
+    playerRequested = false;
+    if (host && host.parentElement) host.remove();
+    if (staticFrame && !staticFrame.isConnected && container) container.appendChild(staticFrame);
+    if (staticFrame) frame = staticFrame;
   }
 
   function initPlayer() {
@@ -467,16 +585,19 @@
     playerRequested = true;
 
     /* Build the API player from a fresh element so YouTube appends its own iframe
-       (with the matching `origin` parameter). The static iframe stays as the
-       fallback whenever the IFrame API is slow or blocked. */
+       (with the matching `origin` parameter). The static iframe stays in place
+       under it until the API fires onReady, so the postMessage bridge remains the
+       working fallback whenever the IFrame API is slow, broken or blocked. */
     const host = document.createElement('div');
     container.appendChild(host);
+    const staticFrame = frame;
     try {
       player = new window.YT.Player(host, {
         videoId: currentVideoId || undefined,
         playerVars: { rel: 0, playsinline: 1 },
         events: {
           onReady(event) {
+            if (!player) return; /* this attempt was abandoned */
             player = event.target || player;
             playerReady = true;
             const liveFrame = typeof player.getIframe === 'function' ? player.getIframe() : null;
@@ -489,6 +610,7 @@
               frame.setAttribute('allowfullscreen', '');
               frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
             }
+            if (staticFrame && staticFrame.isConnected && staticFrame !== frame) staticFrame.remove();
             const wantId = pendingVideoId || currentVideoId;
             const wantAutoplay = pendingAutoplay || pendingPlay;
             pendingVideoId = '';
@@ -505,19 +627,27 @@
             } catch (err) {}
           },
           onStateChange(event) {
-            lastPlayerState = event.data;
-            if (event.data === YT_ENDED) handlePlayerEnded();
+            if (!player) return;
+            notePlayerState(event.data);
+            if (event.data === YT_ENDED) handlePlayerEnded('yt-api');
+          },
+          onError() {
+            /* If the API player cannot start, hand control back to the static embed. */
+            if (playerReady) return;
+            abandonApiPlayer(host, container, staticFrame);
+            if (pendingPlay) postCommand('playVideo');
           }
         }
       });
-      if (frame && frame.parentElement === container) frame.remove();
     } catch (err) {
-      player = null;
-      playerReady = false;
-      playerRequested = false;
-      if (host.parentElement) host.remove();
-      if (frame && !frame.isConnected) container.appendChild(frame);
+      abandonApiPlayer(host, container, staticFrame);
     }
+    /* If the API player never becomes ready, give up on it and keep the bridge path. */
+    window.setTimeout(() => {
+      if (playerReady || playerRequested === false) return;
+      abandonApiPlayer(host, container, staticFrame);
+      if (pendingPlay) postCommand('playVideo');
+    }, 8000);
   }
 
   function ensureYouTubeApi() {
@@ -547,6 +677,16 @@
       }
     }, 500);
   }
+
+  window.addEventListener('message', onEmbedMessage);
+  attachFrameHandshake(frame);
+  ensureOrigin();
+  /* 1-second handshake keeps the static embed talking to this page (and revives it after a src change). */
+  window.setInterval(() => {
+    if (playerReady && player) return; /* the IFrame API player manages its own iframe */
+    if (!frame || !frame.isConnected) return;
+    postListening();
+  }, 1000);
 
   render(current);
   syncLoopUI();
