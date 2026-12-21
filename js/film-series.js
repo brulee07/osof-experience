@@ -681,9 +681,10 @@
   window.addEventListener('message', onEmbedMessage);
   attachFrameHandshake(frame);
   ensureOrigin();
-  /* 1-second handshake keeps the static embed talking to this page (and revives it after a src change). */
+  /* 1-second handshake until the static embed answers onReady (and again after a src change). */
   window.setInterval(() => {
     if (playerReady && player) return; /* the IFrame API player manages its own iframe */
+    if (bridgeReady) return;           /* the embed already acknowledged our listening handshake */
     if (!frame || !frame.isConnected) return;
     postListening();
   }, 1000);
