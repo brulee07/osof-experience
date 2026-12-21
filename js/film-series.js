@@ -160,7 +160,7 @@
   if (!section) return;
 
   const stage = section.querySelector('[data-film-stage]');
-  const frame = section.querySelector('[data-film-frame]');
+  let frame = section.querySelector('[data-film-frame]');
   const buttons = [...section.querySelectorAll('[data-film-episode]')];
   if (!stage || !frame || !buttons.length) return;
 
@@ -175,7 +175,11 @@
     placeholderTitle: section.querySelector('[data-film-placeholder-title]'),
     placeholderDate: section.querySelector('[data-film-placeholder-date]'),
     langTabs: [...section.querySelectorAll('[data-film-lang]')],
-    langBadge: section.querySelector('[data-film-lang-badge]')
+    langBadge: section.querySelector('[data-film-lang-badge]'),
+    list: section.querySelector('[data-film-list]'),
+    loopBtn: section.querySelector('[data-film-loop]'),
+    loopLabel: section.querySelector('[data-film-loop-label]'),
+    loopState: section.querySelector('[data-film-loop-state]')
   };
 
   const LANG_LABEL = { ko: '🇰🇷 한국어 버전', en: '🇺🇸 English Version' };
@@ -203,6 +207,73 @@
   };
 
   let current = 0;
+
+  /* ---------- continuous loop playback state ---------- */
+  const YT_ENDED = 0;
+  let loopEnabled = false;
+  let player = null;          // YT.Player instance once the IFrame API is ready
+  let playerRequested = false;
+  let playerReady = false;
+  let pendingPlay = false;    // play requested before the IFrame API finished loading
+  let lastPlayerState = -1;
+  let currentVideoId = frame.dataset.videoId || '';
+
+  const videoIdFor = (ep, lang) => (lang === 'en' ? ep.videoIdEn : ep.videoId) || '';
+  const embedUrl = videoId => {
+    const origin = /^https?:$/.test(window.location.protocol) ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
+    return `https://www.youtube.com/embed/${videoId}?rel=0&playsinline=1&enablejsapi=1${origin}`;
+  };
+
+  /* Indexes of publicly available episodes for the chosen language (ko / en). */
+  function publishedIndexes(lang) {
+    let pick = lang === 'en' ? 'en' : 'ko';
+    if (pick === 'en' && !EPISODES.some(ep => ep.videoIdEn)) pick = 'ko';
+    if (pick === 'ko' && !EPISODES.some(ep => ep.videoId) && EPISODES.some(ep => ep.videoIdEn)) pick = 'en';
+    const list = [];
+    EPISODES.forEach((ep, i) => { if (videoIdFor(ep, pick)) list.push(i); });
+    return list;
+  }
+
+  function publishedRangeText(lang) {
+    const list = publishedIndexes(lang);
+    if (!list.length) return '';
+    const first = EPISODES[list[0]].no;
+    const last = EPISODES[list[list.length - 1]].no;
+    return first === last ? first : `${first}–${last}`;
+  }
+
+  function syncLoopUI() {
+    const list = publishedIndexes(currentLang);
+    const range = publishedRangeText(currentLang);
+    section.classList.toggle('is-looping', loopEnabled);
+    if (!els.loopBtn) return;
+    els.loopBtn.disabled = !list.length;
+    els.loopBtn.classList.toggle('is-active', loopEnabled);
+    els.loopBtn.setAttribute('aria-pressed', loopEnabled ? 'true' : 'false');
+    if (range) {
+      els.loopBtn.setAttribute('aria-label', loopEnabled
+        ? `공개 편 연속 반복 재생 켜짐 (${range}). 누르면 끕니다`
+        : `공개 편 연속 반복 재생 켜기 (${range})`);
+    }
+    if (els.loopLabel) {
+      els.loopLabel.textContent = !list.length
+        ? '연속 재생할 공개 편 없음'
+        : loopEnabled ? `연속 반복 재생 중 (${range})` : `공개 편 연속 재생 (${range})`;
+    }
+    if (els.loopState) els.loopState.textContent = loopEnabled ? 'ON · 반복' : 'OFF';
+  }
+
+  function scrollListTo(index) {
+    if (!els.list) return;
+    const btn = buttons.find(b => Number(b.dataset.filmEpisode) === index);
+    const item = btn && btn.closest('.film-series__item');
+    if (!item) return;
+    const lr = els.list.getBoundingClientRect();
+    const ir = item.getBoundingClientRect();
+    if (!lr.height) return;
+    if (ir.top < lr.top) els.list.scrollTop += ir.top - lr.top - 8;
+    else if (ir.bottom > lr.bottom) els.list.scrollTop += ir.bottom - lr.bottom + 8;
+  }
 
   function syncList(activeIndex) {
     buttons.forEach(btn => {
@@ -261,7 +332,7 @@
     });
   }
 
-  function render(index) {
+  function render(index, opts = {}) {
     const ep = EPISODES[index];
     if (!ep) return;
     current = index;
@@ -287,9 +358,23 @@
       els.meta.textContent = `${ep.duration} · 카드 ${ep.cards}장`;
       els.watch.hidden = false;
       els.watch.href = `https://www.youtube.com/watch?v=${videoId}`;
-      if (frame.dataset.videoId !== videoId) {
-        frame.src = `https://www.youtube.com/embed/${videoId}?rel=0&playsinline=1`;
+      const videoChanged = currentVideoId !== videoId;
+      if (videoChanged) {
+        currentVideoId = videoId;
         frame.dataset.videoId = videoId;
+        if (playerReady && player) {
+          if (opts.autoplay) player.loadVideoById(videoId);
+          else player.cueVideoById(videoId);
+        } else {
+          frame.src = embedUrl(videoId);
+          if (opts.autoplay) pendingPlay = true;
+        }
+      } else if (opts.autoplay) {
+        if (playerReady && player) player.playVideo();
+        else pendingPlay = true;
+      } else if (playerReady && player && (lastPlayerState === YT_ENDED || lastPlayerState === 5)) {
+        /* Re-selecting a video that already ended (or is cued) starts it again. */
+        player.playVideo();
       }
       frame.title = `${ep.title}${activeLang === 'en' ? ' (English Version)' : ''}`;
       if (hint) hint.hidden = false;
@@ -312,13 +397,17 @@
       section.dataset.currentLang = activeLang;
       if (els.langBadge) els.langBadge.textContent = '공개 예정';
       section.classList.remove('is-lang-en');
+      if (playerReady && player && typeof player.stopVideo === 'function') {
+        try { player.stopVideo(); } catch (err) {}
+      }
     }
+    syncLoopUI();
   }
 
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
       const index = Number(btn.dataset.filmEpisode);
-      if (Number.isInteger(index) && EPISODES[index]) render(index);
+      if (Number.isInteger(index) && EPISODES[index]) render(index, { autoplay: loopEnabled });
     });
   });
 
@@ -327,11 +416,106 @@
       const lang = tab.dataset.filmLang;
       if (!lang || lang === currentLang) return;
       currentLang = lang;
-      render(current);
+      render(current, { autoplay: loopEnabled });
     });
   });
 
+  if (els.loopBtn) {
+    els.loopBtn.addEventListener('click', () => {
+      loopEnabled = !loopEnabled;
+      if (!loopEnabled) pendingPlay = false;
+      syncLoopUI();
+      if (!loopEnabled) return;
+      const list = publishedIndexes(currentLang);
+      if (!list.length) return;
+      const target = list.includes(current) ? current : list[0];
+      render(target, { autoplay: true });
+      scrollListTo(target);
+    });
+  }
+
+  /* ---------- YouTube IFrame API: auto-advance on ENDED ---------- */
+  function handlePlayerEnded() {
+    if (!loopEnabled) return;
+    const list = publishedIndexes(currentLang);
+    if (!list.length) return;
+    const pos = list.indexOf(current);
+    const next = pos >= 0 ? list[(pos + 1) % list.length] : list[0];
+    render(next, { autoplay: true });
+    scrollListTo(next);
+  }
+
+  function initPlayer() {
+    if (playerRequested || playerReady || !window.YT || typeof window.YT.Player !== 'function') return;
+    playerRequested = true;
+    if (!frame.id) frame.id = 'film-series-frame';
+    try {
+      player = new window.YT.Player(frame.id, {
+        events: {
+          onReady(event) {
+            player = event.target || player;
+            playerReady = true;
+            const liveFrame = typeof player.getIframe === 'function' ? player.getIframe() : null;
+            if (liveFrame) {
+              frame = liveFrame;
+              if (currentVideoId) frame.dataset.videoId = currentVideoId;
+              const ep = EPISODES[current];
+              if (ep) frame.title = `${ep.title}${section.dataset.currentLang === 'en' ? ' (English Version)' : ''}`;
+            }
+            if (liveFrame && liveFrame.setAttribute) {
+              liveFrame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+              liveFrame.setAttribute('allowfullscreen', '');
+              liveFrame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            }
+            if (pendingPlay) {
+              pendingPlay = false;
+              try { player.playVideo(); } catch (err) {}
+            }
+          },
+          onStateChange(event) {
+            lastPlayerState = event.data;
+            if (event.data === YT_ENDED) handlePlayerEnded();
+          }
+        }
+      });
+    } catch (err) {
+      player = null;
+      playerReady = false;
+      playerRequested = false;
+    }
+  }
+
+  function ensureYouTubeApi() {
+    if (window.YT && typeof window.YT.Player === 'function') { initPlayer(); return; }
+    if (!section.dataset.ytHooked) {
+      section.dataset.ytHooked = '1';
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () {
+        try { if (typeof prev === 'function') prev(); } catch (err) {}
+        initPlayer();
+      };
+    }
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.async = true;
+      document.head.appendChild(tag);
+    }
+    /* Safety net: pick up YT.Player even if the global callback was delayed or overwritten. */
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      tries += 1;
+      if (playerReady || tries > 40) { window.clearInterval(timer); return; }
+      if (!playerRequested && window.YT && typeof window.YT.Player === 'function') {
+        window.clearInterval(timer);
+        initPlayer();
+      }
+    }, 500);
+  }
+
   render(current);
+  syncLoopUI();
+  ensureYouTubeApi();
 
   /* Scroll reveal — armed only when JS is running, never leaves content hidden without JS */
   const reveals = [...section.querySelectorAll('.film-series__reveal')];

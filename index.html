@@ -605,7 +605,7 @@
           <div class="film-series__main">
             <div class="film-series__stage" data-film-stage>
               <div class="film-series__player">
-                <iframe data-film-frame data-video-id="FOL5noUks-8" src="https://www.youtube.com/embed/FOL5noUks-8?rel=0&playsinline=1" title="[OSOF 12년] 00. PROLOGUE — 숫자 뒤에 사람이 있었다" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <iframe id="film-series-frame" data-film-frame data-video-id="FOL5noUks-8" src="https://www.youtube.com/embed/FOL5noUks-8?rel=0&playsinline=1&enablejsapi=1" title="[OSOF 12년] 00. PROLOGUE — 숫자 뒤에 사람이 있었다" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
               </div>
               <div class="film-series__placeholder" data-film-placeholder aria-hidden="true">
                 <div class="film-series__placeholder-inner">
@@ -620,6 +620,12 @@
               <button class="film-series__lang-tab is-active" type="button" role="tab" aria-selected="true" data-film-lang="ko"><span class="film-series__lang-flag" aria-hidden="true">🇰🇷</span>한국어 버전<span class="film-series__lang-note"></span></button>
               <button class="film-series__lang-tab" type="button" role="tab" aria-selected="false" data-film-lang="en"><span class="film-series__lang-flag" aria-hidden="true">🇺🇸</span>English Version<span class="film-series__lang-note"></span></button>
             </div>
+            <button class="film-series__loop" type="button" data-film-loop aria-pressed="false" aria-describedby="film-series-loop-note">
+              <span class="film-series__loop-icon" aria-hidden="true">🔁</span>
+              <span class="film-series__loop-label" data-film-loop-label>공개 편 연속 재생 (00–04)</span>
+              <span class="film-series__loop-state" data-film-loop-state aria-hidden="true">OFF</span>
+            </button>
+            <p class="film-series__loop-note" id="film-series-loop-note">재생이 끝나면 다음 공개 편으로 넘어가고, 마지막 편 뒤에는 다시 00편부터 반복합니다.</p>
             <div class="film-series__now" aria-live="polite">
               <div class="film-series__now-top">
                 <span class="film-series__now-no" data-film-no>00</span>
