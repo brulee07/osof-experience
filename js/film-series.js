@@ -576,6 +576,23 @@
     if (host && host.parentElement) host.remove();
     if (staticFrame && !staticFrame.isConnected && container) container.appendChild(staticFrame);
     if (staticFrame) frame = staticFrame;
+    /* Replay a request that arrived while the API player was still starting. */
+    const wantId = pendingVideoId;
+    const wantAutoplay = pendingAutoplay || pendingPlay;
+    pendingVideoId = '';
+    pendingAutoplay = false;
+    pendingPlay = false;
+    if (frame && frame.isConnected) {
+      if (wantId && wantId !== currentVideoId) {
+        currentVideoId = wantId;
+        frame.dataset.videoId = wantId;
+        frame.src = embedUrl(wantId, wantAutoplay);
+        pendingPlay = wantAutoplay;
+      } else if (wantAutoplay) {
+        pendingPlay = true;
+        postCommand('playVideo');
+      }
+    }
   }
 
   function initPlayer() {
@@ -635,7 +652,6 @@
             /* If the API player cannot start, hand control back to the static embed. */
             if (playerReady) return;
             abandonApiPlayer(host, container, staticFrame);
-            if (pendingPlay) postCommand('playVideo');
           }
         }
       });
@@ -646,8 +662,7 @@
     window.setTimeout(() => {
       if (playerReady || playerRequested === false) return;
       abandonApiPlayer(host, container, staticFrame);
-      if (pendingPlay) postCommand('playVideo');
-    }, 8000);
+    }, 12000);
   }
 
   function ensureYouTubeApi() {
