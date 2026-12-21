@@ -215,6 +215,8 @@
   let playerRequested = false;
   let playerReady = false;
   let pendingPlay = false;    // play requested before the IFrame API finished loading
+  let pendingVideoId = '';    // video change requested before the player fired onReady
+  let pendingAutoplay = false;
   let lastPlayerState = -1;
   let currentVideoId = frame.dataset.videoId || '';
 
@@ -223,6 +225,31 @@
     const origin = /^https?:$/.test(window.location.protocol) ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
     return `https://www.youtube.com/embed/${videoId}?rel=0&playsinline=1&enablejsapi=1${origin}`;
   };
+
+  /* Route a video request to the IFrame API player when it is ready, or to the plain iframe fallback. */
+  function applyVideo(videoId, autoplay, changed) {
+    if (playerReady && player) {
+      if (changed) {
+        if (autoplay) player.loadVideoById(videoId);
+        else player.cueVideoById(videoId);
+      } else if (autoplay) {
+        player.playVideo();
+      } else if (lastPlayerState === YT_ENDED || lastPlayerState === 5) {
+        /* Re-selecting a video that already ended (or is cued) starts it again. */
+        player.playVideo();
+      }
+      return;
+    }
+    if (playerRequested && player) {
+      /* Player is still starting; onReady() picks up the latest request. */
+      pendingVideoId = videoId;
+      pendingAutoplay = Boolean(autoplay) || (!changed && pendingAutoplay);
+      return;
+    }
+    /* IFrame API unavailable: the original embed keeps working on its own. */
+    if (changed) frame.src = embedUrl(videoId);
+    if (autoplay) pendingPlay = true;
+  }
 
   /* Indexes of publicly available episodes for the chosen language (ko / en). */
   function publishedIndexes(lang) {
@@ -361,21 +388,9 @@
       const videoChanged = currentVideoId !== videoId;
       if (videoChanged) {
         currentVideoId = videoId;
-        frame.dataset.videoId = videoId;
-        if (playerReady && player) {
-          if (opts.autoplay) player.loadVideoById(videoId);
-          else player.cueVideoById(videoId);
-        } else {
-          frame.src = embedUrl(videoId);
-          if (opts.autoplay) pendingPlay = true;
-        }
-      } else if (opts.autoplay) {
-        if (playerReady && player) player.playVideo();
-        else pendingPlay = true;
-      } else if (playerReady && player && (lastPlayerState === YT_ENDED || lastPlayerState === 5)) {
-        /* Re-selecting a video that already ended (or is cued) starts it again. */
-        player.playVideo();
+        if (frame) frame.dataset.videoId = videoId;
       }
+      applyVideo(videoId, Boolean(opts.autoplay), videoChanged);
       frame.title = `${ep.title}${activeLang === 'en' ? ' (English Version)' : ''}`;
       if (hint) hint.hidden = false;
       section.dataset.currentEpisode = ep.no;
@@ -447,10 +462,19 @@
 
   function initPlayer() {
     if (playerRequested || playerReady || !window.YT || typeof window.YT.Player !== 'function') return;
+    const container = frame.parentElement;
+    if (!container) return;
     playerRequested = true;
-    if (!frame.id) frame.id = 'film-series-frame';
+
+    /* Build the API player from a fresh element so YouTube appends its own iframe
+       (with the matching `origin` parameter). The static iframe stays as the
+       fallback whenever the IFrame API is slow or blocked. */
+    const host = document.createElement('div');
+    container.appendChild(host);
     try {
-      player = new window.YT.Player(frame.id, {
+      player = new window.YT.Player(host, {
+        videoId: currentVideoId || undefined,
+        playerVars: { rel: 0, playsinline: 1 },
         events: {
           onReady(event) {
             player = event.target || player;
@@ -458,19 +482,27 @@
             const liveFrame = typeof player.getIframe === 'function' ? player.getIframe() : null;
             if (liveFrame) {
               frame = liveFrame;
-              if (currentVideoId) frame.dataset.videoId = currentVideoId;
+              frame.dataset.videoId = currentVideoId || '';
               const ep = EPISODES[current];
               if (ep) frame.title = `${ep.title}${section.dataset.currentLang === 'en' ? ' (English Version)' : ''}`;
+              frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+              frame.setAttribute('allowfullscreen', '');
+              frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
             }
-            if (liveFrame && liveFrame.setAttribute) {
-              liveFrame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-              liveFrame.setAttribute('allowfullscreen', '');
-              liveFrame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-            }
-            if (pendingPlay) {
-              pendingPlay = false;
-              try { player.playVideo(); } catch (err) {}
-            }
+            const wantId = pendingVideoId || currentVideoId;
+            const wantAutoplay = pendingAutoplay || pendingPlay;
+            pendingVideoId = '';
+            pendingAutoplay = false;
+            pendingPlay = false;
+            try {
+              const loadedId = typeof player.getVideoData === 'function' ? (player.getVideoData() || {}).video_id : '';
+              if (wantId && loadedId && loadedId !== wantId) {
+                if (wantAutoplay) player.loadVideoById(wantId);
+                else player.cueVideoById(wantId);
+              } else if (wantAutoplay) {
+                player.playVideo();
+              }
+            } catch (err) {}
           },
           onStateChange(event) {
             lastPlayerState = event.data;
@@ -478,10 +510,13 @@
           }
         }
       });
+      if (frame && frame.parentElement === container) frame.remove();
     } catch (err) {
       player = null;
       playerReady = false;
       playerRequested = false;
+      if (host.parentElement) host.remove();
+      if (frame && !frame.isConnected) container.appendChild(frame);
     }
   }
 
