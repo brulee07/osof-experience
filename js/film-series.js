@@ -91,8 +91,8 @@
       cards: 8,
       releaseLabel: '12/22 19:00',
       releaseAt: '2026-12-22T19:00:00+09:00',
-      videoId: '',
-      videoIdEn: ''
+      videoId: 'SlmMi4eyADM',
+      videoIdEn: 'bG4kMhB209s'
     },
     {
       no: '07',
