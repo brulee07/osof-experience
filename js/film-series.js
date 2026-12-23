@@ -103,8 +103,8 @@
       cards: 7,
       releaseLabel: '12/23 19:00',
       releaseAt: '2026-12-23T19:00:00+09:00',
-      videoId: '',
-      videoIdEn: ''
+      videoId: 'kPKA3y-eSZI',
+      videoIdEn: 'WPjflZZTWjc'
     },
     {
       no: '08',
