@@ -115,8 +115,8 @@
       cards: 6,
       releaseLabel: '12/24 19:00',
       releaseAt: '2026-12-24T19:00:00+09:00',
-      videoId: '',
-      videoIdEn: ''
+      videoId: 'tjH1W5f9wdw',
+      videoIdEn: 'F71f79JJu4k'
     },
     {
       no: '09',
